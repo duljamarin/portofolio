@@ -169,7 +169,7 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
       who: [
         'Students getting ready for their first technical interview for a Java role.',
         'Junior developers entering the job market or aiming for a mid-level role who want a clear written read on their strengths and gaps.',
-        'Students in Albania and Kosovo: sessions are 100% online and priced in both lekë and EUR.',
+        'Students: sessions are 100% online and priced in both lekë and EUR.',
       ],
       offersHeading: 'Two ways to work together',
       mockHeading: 'Java mock interview: what the session looks like',
