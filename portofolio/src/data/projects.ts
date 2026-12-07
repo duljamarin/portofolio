@@ -72,7 +72,7 @@ export const projects: Project[] = [
     gallery: [{ src: '/tiger-candidatis.webp', width: 947, height: 807 }],
     featured: true,
     links: [
-      { label: 'Candidatis Crawler Website', url: 'https://www.candidatis.net/crawler.html' }
+      { label: 'Candidatis Crawler Website', url: 'https://www.candidatis.net/technologie.html' }
     ],
     tags: ['Backend', 'Web Crawler', 'Java', 'Spring Boot', 'Contractor'],
     type: 'contractor',

@@ -49,6 +49,15 @@ export const certifications: Certification[] = [
     meta: 'Verified result · valid through August 2028',
     stat: { value: '98th', label: 'percentile' },
   },
+  {
+    issuer: 'micro1',
+    title: 'micro1 Certified',
+    image: '/micro1-certification.webp',
+    alt: "micro1 certificate: Marin Dulja had an outstanding performance during micro1's AI interview",
+    width: 800,
+    height: 518,
+    meta: 'Outstanding performance in the AI interview · December 2026',
+  },
 ];
 
 /** The Azure certification, with its exam code: "Microsoft Certified: Azure Developer Associate (AZ-204)". */
