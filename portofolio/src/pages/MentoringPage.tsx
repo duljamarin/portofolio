@@ -1,85 +1,101 @@
 import React from 'react';
 import Footer from '../components/Footer';
-import { MentorBook, MentorOffers, MentorSteps } from '../components/Mentoring';
-import { Reveal } from '../components/fx/Reveal';
+import { InterviewScene } from '../components/InterviewScene';
+import { MentorBook, MentorOffers } from '../components/Mentoring';
+import { Quote } from '../components/Quote';
+import { Glow } from '../components/fx/Glow';
+import { LockIn } from '../components/fx/LockIn';
+import { SplitReveal } from '../components/fx/SplitReveal';
 import { CrossLinks, FaqList, PageHero, PageSection } from '../components/page/PageParts';
 import { mentoringCopy } from '../data/mentoring';
+import { menteeTestimonial } from '../data/testimonials';
 import { usePage } from '../pageContext';
 import { PERSON, pathOf } from '../seo/site';
+
+const SCENE_LABEL = {
+  en: 'Two chairs facing each other across an interview table',
+  sq: 'Dy karrige përballë njëra-tjetrës në një tryezë interviste',
+};
 
 /** /mentoring/ (English) and /sq/mentorim-java/ (Albanian): same layout, copy from mentoring.ts. */
 const MentoringPage: React.FC = () => {
   const { lang } = usePage();
-  const routeId = lang === 'sq' ? 'mentoringSq' : 'mentoring';
   const copy = mentoringCopy[lang];
   const page = copy.page;
   const [mockOffer, trainingOffer] = copy.offers;
+  const linkLang = lang === 'sq' ? 'en' : undefined;
 
   return (
     <>
       <PageHero
-        routeId={routeId}
-        eyebrow={page.eyebrow}
+        routeId={lang === 'sq' ? 'mentoringSq' : 'mentoring'}
         title={page.h1(PERSON)}
         lede={page.lede}
         languageSwitch={page.languageSwitch}
+        aside={
+          <div>
+            <div className="questions">
+              {page.questions.map((question) => <p key={question}>{question}</p>)}
+            </div>
+            <InterviewScene label={SCENE_LABEL[lang]} left="#D8A22A" right="#F3F5F5" glass="#9FB0B6" glassLine="#080C10" />
+            <div className="scene-floor" />
+          </div>
+        }
       >
-        <div className="hero-ctas page-ctas">
-          <a href={mockOffer.cta.href} className="btn-primary">{mockOffer.cta.label}</a>
-          <a href={trainingOffer.cta.href} className="btn-ghost">{trainingOffer.cta.label}</a>
-        </div>
+        <a href={mockOffer.cta.href} className="btn btn-gold">{mockOffer.cta.label}</a>
+        <a href={trainingOffer.cta.href} className="btn">{trainingOffer.cta.label}</a>
       </PageHero>
 
-      <PageSection title={page.whoHeading}>
-        <ul className="page-list page-list--large">
-          {page.who.map((line) => (
-            <Reveal as="li" key={line} y={12}>
-              {line}
-            </Reveal>
+      <PageSection title={page.whoHeading} className="band">
+        <div className="grid-3 section-body">
+          {page.who.map((group) => (
+            <LockIn key={group.title}>
+              <h3 className="gold">{group.title}</h3>
+              <p>{group.text}</p>
+            </LockIn>
           ))}
-        </ul>
+        </div>
       </PageSection>
 
-      <PageSection title={page.offersHeading} className="mentoring-page-offers">
+      <PageSection title={page.offersHeading} gold={1}>
         <MentorOffers lang={lang} />
+        <div className="grid-2 section-body">
+          <LockIn>
+            <h3>{page.mockHeading}</h3>
+            <p>{page.mockText}</p>
+          </LockIn>
+          <LockIn>
+            <h3>{page.trainingHeading}</h3>
+            <p>{page.trainingText}</p>
+          </LockIn>
+        </div>
       </PageSection>
 
-      <PageSection title={page.mockHeading}>
-        <Reveal as="p" className="page-prose">{page.mockText}</Reveal>
-      </PageSection>
-
-      <PageSection title={page.trainingHeading}>
-        {page.trainingText.map((paragraph) => (
-          <Reveal as="p" key={paragraph} className="page-prose">{paragraph}</Reveal>
-        ))}
-      </PageSection>
-
-      <PageSection title={page.bookHeading}>
-        <MentorSteps lang={lang} />
+      <PageSection id={copy.book.id} title={page.bookHeading} gold={0} className="gold-band">
         <MentorBook lang={lang} />
       </PageSection>
 
-      <PageSection title={page.mentorHeading}>
-        {page.mentorText(PERSON).map((paragraph) => (
-          <Reveal as="p" key={paragraph} className="page-prose">{paragraph}</Reveal>
-        ))}
-        {page.quote && (
-          <Reveal className="page-quote" y={12}>
-            <blockquote>
-              <p>&ldquo;{page.quote.text}&rdquo;</p>
-            </blockquote>
-            <p className="page-quote-cite">{page.quote.cite}</p>
-          </Reveal>
-        )}
-        <CrossLinks
-          links={[
-            { href: pathOf('home'), label: page.links.home, hrefLang: lang === 'sq' ? 'en' : undefined },
-            { href: pathOf('freelance'), label: page.links.freelance, hrefLang: lang === 'sq' ? 'en' : undefined },
-          ]}
-        />
-      </PageSection>
+      <section className="glow-host">
+        <Glow />
+        <div className="wrap section mentor">
+          <div>
+            <SplitReveal text={[{ text: page.mentorHeading, className: 'gold' }]} />
+            {page.mentorText(PERSON).map((paragraph) => <p key={paragraph} className="lede">{paragraph}</p>)}
+            <Quote text={menteeTestimonial.pullQuote} highlight={menteeTestimonial.highlight} lang={linkLang}>
+              <strong>{menteeTestimonial.name}</strong>, {page.quoteCite}
+            </Quote>
+            <CrossLinks
+              links={[
+                { href: pathOf('home'), label: page.links.home, hrefLang: linkLang },
+                { href: pathOf('freelance'), label: page.links.freelance, hrefLang: linkLang },
+              ]}
+            />
+          </div>
+          <img src="/portrait.webp" alt={PERSON.name} width={800} height={800} loading="lazy" decoding="async" className="mentor-photo" />
+        </div>
+      </section>
 
-      <PageSection title={page.faqHeading}>
+      <PageSection title={page.faqHeading} gold={1}>
         <FaqList items={page.faq} />
       </PageSection>
 

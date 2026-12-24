@@ -5,7 +5,7 @@ import type { FaqItem, Identity } from '../types';
 import { contact } from './contact';
 import { azureCertificationName } from './education';
 import { companyName, contractCountriesText, contractRoles, experienceYearsLabel } from './experience';
-import { NO_BREAK_SPACE, joinList } from './lang';
+import { joinList } from './lang';
 
 const years = experienceYearsLabel('en');
 /** "ADUS Technologies s.r.o (Slovakia), Noema Consulting (Qatar) and Candidatis GmbH (Austria)". */
@@ -16,11 +16,20 @@ const contractsWithCountries = joinList(
 const contractCompanies = joinList(contractRoles.map(companyName), 'en');
 
 export const freelance = {
-  eyebrow: 'Remote B2B contracts · CET',
-  // No-break space: the dot stays at the end of the first line when the title wraps.
-  h1: (person: Identity) => `Freelance Java Developer${NO_BREAK_SPACE}· ${person.countryName}`,
+  h1: (person: Identity) => ({ before: 'Freelance ', highlight: 'Java', after: ` Developer, ${person.countryName}` }),
   lede: (person: Identity) =>
     `I'm ${person.name}, a backend-focused full-stack developer in ${person.city}, ${person.countryName}. For ${years} years I have shipped Java, Kotlin and Spring Boot systems for banking, trading and SaaS products, most recently as a remote contractor for companies in ${contractCountriesText('en')}.`,
+
+  /** Live clocks: the offset text is computed from the zones, so summer time is handled. */
+  clock: {
+    label: (person: Identity) => `Right now in ${person.city}`,
+    homeZone: 'Europe/Tirane',
+    cities: [
+      { city: 'Berlin', zone: 'Europe/Berlin' },
+      { city: 'London', zone: 'Europe/London' },
+      { city: 'New York', zone: 'America/New_York' },
+    ],
+  },
 
   servicesHeading: 'What I build for companies',
   servicesIntro:
@@ -30,15 +39,18 @@ export const freelance = {
   domains: [
     {
       title: 'Enterprise banking',
-      text: 'At Noema Consulting I worked in a 10+ person Agile team on a 240+ microservice banking platform: REST and GraphQL APIs in Kotlin and Spring Boot, event-driven integrations with Kafka, and 50+ OpenFGA authorization tests.',
+      stat: { value: '240+', label: 'microservices' },
+      text: 'At Noema Consulting I worked in a 10+ person Agile team: REST and GraphQL APIs in Kotlin and Spring Boot, event-driven integrations with Kafka, and 50+ OpenFGA authorization tests.',
     },
     {
       title: 'Real-time trading alerts',
-      text: 'For ADUS Technologies I engineered the signal-detection and alerting pipeline behind xBratAI, which delivers sub-second alerts to 10,000+ day traders, and launched Stripe subscription billing.',
+      stat: { value: '10,000+', label: 'day traders' },
+      text: 'For ADUS Technologies I built the signal-detection and alerting pipeline behind xBratAI, which delivers alerts in under a second, and launched Stripe subscription billing.',
     },
     {
       title: 'SaaS and billing',
-      text: 'I designed, built and run a personal finance SaaS on my own: Supabase and PostgreSQL with 28 Row-Level Security policies, and the full Paddle billing lifecycle.',
+      stat: { value: '28', label: 'security policies' },
+      text: 'I designed, built and run a personal finance SaaS on my own: Supabase and PostgreSQL with Row-Level Security, and the full Paddle billing lifecycle.',
     },
   ],
 

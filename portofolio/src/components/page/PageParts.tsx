@@ -3,98 +3,100 @@ import type { FaqItem } from '../../types';
 import { ui } from '../../data/ui';
 import { usePage } from '../../pageContext';
 import { HOME_LABEL, alternateOf, pathOf, routeById, type RouteId } from '../../seo/site';
-import { Reveal } from '../fx/Reveal';
+import { Glow } from '../fx/Glow';
+import { LockIn } from '../fx/LockIn';
 import { SplitReveal } from '../fx/SplitReveal';
 
-export const ArrowIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="5" y1="12" x2="19" y2="12" />
-    <polyline points="12 5 19 12 12 19" />
-  </svg>
+export type HeroTitle = { before: string; highlight: string; after: string };
+
+/** The page's one h1. Its words rise in on load; the HTML carries them in place. */
+export const PageTitle: React.FC<{ title: HeroTitle; className?: string }> = ({ title, className = '' }) => (
+  <h1 className={`page-title ${className}`}>
+    {title.before}
+    <span className="gold">{title.highlight}</span>
+    {title.after}
+  </h1>
 );
-
-/** Home > Page. Mirrors the BreadcrumbList JSON-LD. */
-const Breadcrumbs: React.FC<{ routeId: RouteId }> = ({ routeId }) => {
-  const { lang } = usePage();
-  return (
-    <nav className="breadcrumbs" aria-label={ui[lang].breadcrumb}>
-      <ol>
-        <li>
-          <a href={pathOf('home')}>{HOME_LABEL[lang]}</a>
-        </li>
-        <li aria-current="page">{routeById(routeId).label}</li>
-      </ol>
-    </nav>
-  );
-};
-
-/** Link to the same page in the other language. */
-const LanguageSwitch: React.FC<{ routeId: RouteId; label: string }> = ({ routeId, label }) => {
-  const other = alternateOf(routeById(routeId));
-  if (!other) return null;
-  return (
-    <a href={other.path} className="lang-switch" hrefLang={other.lang} lang={other.lang}>
-      {label}
-    </a>
-  );
-};
 
 type PageHeroProps = {
   routeId: RouteId;
-  eyebrow: string;
-  title: string;
-  lede: React.ReactNode;
+  title: HeroTitle;
+  titleClassName?: string;
+  lede: string;
   languageSwitch?: string;
-  children?: React.ReactNode;
+  /** Right-hand side of the hero. */
+  aside: React.ReactNode;
+  children: React.ReactNode;
 };
 
-/** Top of every inner page: breadcrumbs, language switch, the page's one h1 and its intro. */
-export const PageHero: React.FC<PageHeroProps> = ({ routeId, eyebrow, title, lede, languageSwitch, children }) => (
-  <header className="page-hero">
-    <div className="page-hero-glow" aria-hidden="true" />
-    <div className="page-inner">
-      <div className="page-hero-bar">
-        <Breadcrumbs routeId={routeId} />
-        {languageSwitch && <LanguageSwitch routeId={routeId} label={languageSwitch} />}
+/** Top of every inner page: breadcrumbs (mirroring the JSON-LD), language switch, h1 and intro. */
+export const PageHero: React.FC<PageHeroProps> = ({ routeId, title, titleClassName, lede, languageSwitch, aside, children }) => {
+  const { lang } = usePage();
+  const other = alternateOf(routeById(routeId));
+  return (
+    <header className="glow-host">
+      <Glow />
+      <div className="wrap page-bar">
+        <nav aria-label={ui[lang].breadcrumb}>
+          <a href={pathOf('home')} className="link">{HOME_LABEL[lang]}</a> / <span aria-current="page">{routeById(routeId).label}</span>
+        </nav>
+        {languageSwitch && other && (
+          <a href={other.path} className="link" hrefLang={other.lang} lang={other.lang}>{languageSwitch}</a>
+        )}
       </div>
-      <p className="section-label">{eyebrow}</p>
-      <SplitReveal as="h1" className="page-title" text={title} stagger={0.05} />
-      <p className="page-lede">{lede}</p>
-      {children}
-    </div>
-  </header>
-);
+      <div className="wrap page-hero">
+        <div>
+          <PageTitle title={title} className={titleClassName} />
+          <p className="lede">{lede}</p>
+          <div className="btn-row">{children}</div>
+        </div>
+        {aside}
+      </div>
+    </header>
+  );
+};
 
 type PageSectionProps = {
   id?: string;
   title: string;
+  /** Words of the title to print in gold: from the start, or from the end when negative. */
+  gold?: number;
   className?: string;
   children: React.ReactNode;
 };
 
 /** A titled section of an inner page; the title is an h2. */
-export const PageSection: React.FC<PageSectionProps> = ({ id, title, className, children }) => (
-  <section id={id} className={`page-section${className ? ` ${className}` : ''}`}>
-    <div className="page-inner">
-      <Reveal as="header" className="section-header page-section-header" y={16}>
-        <SplitReveal className="section-title" text={title} />
-      </Reveal>
-      {children}
-    </div>
-  </section>
-);
+export const PageSection: React.FC<PageSectionProps> = ({ id, title, gold = -1, className = '', children }) => {
+  const words = title.split(' ');
+  const cut = gold < 0 ? words.length + gold : gold;
+  const start = words.slice(0, cut).join(' ');
+  const end = words.slice(cut).join(' ');
+  return (
+    <section id={id} className={className}>
+      <div className="wrap section">
+        <SplitReveal
+          className="narrow"
+          text={gold === 0 ? title : [{ text: `${start} `, className: gold > 0 ? 'gold' : undefined }, { text: end, className: gold < 0 ? 'gold' : undefined }]}
+        />
+        {children}
+      </div>
+    </section>
+  );
+};
 
 /**
  * FAQ, always expanded (no hidden answers). The FAQPage JSON-LD is built from
  * the same items, and scripts/seo-check.mjs verifies both texts match.
  */
 export const FaqList: React.FC<{ items: FaqItem[] }> = ({ items }) => (
-  <div className="faq-list">
+  <div className="faq">
     {items.map((item) => (
-      <Reveal key={item.q} className="faq-item" data-faq-item="" y={12}>
-        <h3 className="faq-question" data-faq-question="">{item.q}</h3>
-        <p className="faq-answer" data-faq-answer="">{item.a}</p>
-      </Reveal>
+      <LockIn key={item.q}>
+        <div data-faq-item="">
+          <h3 data-faq-question="">{item.q}</h3>
+          <p data-faq-answer="">{item.a}</p>
+        </div>
+      </LockIn>
     ))}
   </div>
 );
@@ -103,14 +105,9 @@ type CrossLink = { href: string; label: string; hrefLang?: string };
 
 /** Descriptive links to the other pages. */
 export const CrossLinks: React.FC<{ links: CrossLink[] }> = ({ links }) => (
-  <ul className="page-links">
+  <p className="link-row">
     {links.map((link) => (
-      <li key={link.href}>
-        <a href={link.href} className="text-link" hrefLang={link.hrefLang}>
-          {link.label}
-          <ArrowIcon />
-        </a>
-      </li>
+      <a key={link.href} href={link.href} className="link" hrefLang={link.hrefLang}>{link.label}</a>
     ))}
-  </ul>
+  </p>
 );

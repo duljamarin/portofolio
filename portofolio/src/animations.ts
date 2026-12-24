@@ -1,34 +1,19 @@
 /**
  * animations.ts: smooth scroll (Lenis), cursor spotlight, counter animations,
- * scroll progress, dot grid background and the console easter egg.
+ * scroll progress and the console easter egg.
  * Kept lightweight: Framer Motion handles component-level animations.
  */
 import Lenis from 'lenis';
 
 /* ============================================
    MOTION TOKENS (scroll story redesign)
-   Mirror of --dur-reveal, --ease-out and --stagger in the :root block of
-   src/styles/main.css. Change a value there and here together.
+   EASE_OUT mirrors --ease-out in src/styles/main.css: change both together.
    ============================================ */
-export const DUR_REVEAL = 0.6;                                        // s, --dur-reveal: 600ms
+export const DUR_REVEAL = 0.6;                                        // s
 export const EASE_OUT: [number, number, number, number] = [0.2, 0.7, 0.2, 1]; // --ease-out
-export const REVEAL_STAGGER = DUR_REVEAL / 7.5;                       // s, --stagger (80ms)
 
 export const prefersReducedMotion = (): boolean =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Legacy "minimal motion" constants, used only by sections the redesign does not touch.
-// Source of truth for motion, mirroring --dur and --space in main.css.
-export const DUR = 0.18;            // seconds; must equal the ms value of --dur / 1000
-export const STAGGER = DUR / 3;
-export const SHIFT = 16;            // px; must equal 2 * the px value of --space
-
-// Shared entrance variant for the redesigned sections (Experience, Contact, Projects).
-// Permitted properties only: opacity, y.
-export const fadeIn = {
-  hidden: { opacity: 0, y: SHIFT },
-  visible: { opacity: 1, y: 0 },
-};
 
 /* ============================================
    ANIMATED COUNTER
@@ -86,36 +71,6 @@ export function animateCountText(el: HTMLElement, raw: string, durationMs: numbe
   el.textContent = formatCount(parts, 0);
   rafId = requestAnimationFrame(step);
   return () => cancelAnimationFrame(rafId);
-}
-
-/**
- * Elements with data-count="4.5+" count up once when they enter the viewport.
- * data-duration (ms) overrides the default.
- */
-const COUNTER_DURATION = 1400;
-
-export function initCounters(): () => void {
-  const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-  const cancels: Array<() => void> = [];
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        const raw = el.dataset.count ?? el.textContent ?? '';
-        cancels.push(animateCountText(el, raw, Number(el.dataset.duration) || COUNTER_DURATION));
-        observer.unobserve(el);
-      });
-    },
-    { threshold: 0.3 }
-  );
-
-  counters.forEach((el) => observer.observe(el));
-  return () => {
-    observer.disconnect();
-    cancels.forEach((cancel) => cancel());
-  };
 }
 
 /* ============================================
@@ -241,10 +196,8 @@ export function initSmoothScroll(): () => void {
     lenis = new Lenis({
       lerp: LENIS_LERP,
       autoRaf: true,
-      // Modals and the mobile menu lock the page; let their events scroll natively.
-      prevent: (node) => !!node.closest('.gallery-modal-overlay, .nav-mobile-overlay'),
-      // Let overflowing elements (deck card descriptions) scroll first; the page takes over at their ends.
-      allowNestedScroll: true,
+      // The gallery locks the page; let its events scroll natively.
+      prevent: (node) => !!node.closest('.gallery-modal-overlay'),
     });
   }
 
@@ -307,90 +260,6 @@ export function initCursorSpotlight(): (() => void) | null {
     document.removeEventListener('pointermove', onMove);
     document.documentElement.removeEventListener('pointerleave', onLeave);
     layer.remove();
-  };
-}
-
-/* ============================================
-   DOT GRID BACKGROUND (Canvas), toned down
-   ============================================ */
-export function initDotGrid(canvas: HTMLCanvasElement): () => void {
-  const ctx = canvas.getContext('2d')!;
-  let mouseX = -1000;
-  let mouseY = -1000;
-  let rafId: number;
-  const dotSpacing = 35;
-  const dotBaseSize = 1.2;
-  const dotBaseAlpha = 0.12;
-  const interactRadius = 180;
-
-  function resize() {
-    const rect = canvas.parentElement?.getBoundingClientRect();
-    if (rect) {
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let x = 0; x < canvas.width; x += dotSpacing) {
-      for (let y = 0; y < canvas.height; y += dotSpacing) {
-        const dx = x - mouseX;
-        const dy = y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const influence = Math.max(0, 1 - dist / interactRadius);
-
-        const size = dotBaseSize + influence * 3;
-        const alpha = dotBaseAlpha + influence * 0.45;
-
-        ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(216, 162, 42, ${alpha})`;
-        ctx.fill();
-      }
-    }
-
-    rafId = requestAnimationFrame(draw);
-  }
-
-  function onMouseMove(e: MouseEvent) {
-    const rect = canvas.getBoundingClientRect();
-    mouseX = e.clientX - rect.left;
-    mouseY = e.clientY - rect.top;
-  }
-
-  function onMouseLeave() {
-    mouseX = -1000;
-    mouseY = -1000;
-  }
-
-  let isVisible = true;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      isVisible = entry.isIntersecting;
-      if (isVisible) {
-        rafId = requestAnimationFrame(draw);
-      } else {
-        cancelAnimationFrame(rafId);
-      }
-    },
-    { threshold: 0 }
-  );
-
-  resize();
-  observer.observe(canvas);
-  canvas.parentElement?.addEventListener('mousemove', onMouseMove);
-  canvas.parentElement?.addEventListener('mouseleave', onMouseLeave);
-  window.addEventListener('resize', resize);
-  rafId = requestAnimationFrame(draw);
-
-  return () => {
-    cancelAnimationFrame(rafId);
-    observer.disconnect();
-    canvas.parentElement?.removeEventListener('mousemove', onMouseMove);
-    canvas.parentElement?.removeEventListener('mouseleave', onMouseLeave);
-    window.removeEventListener('resize', resize);
   };
 }
 

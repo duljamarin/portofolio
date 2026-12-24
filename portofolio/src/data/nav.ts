@@ -21,6 +21,7 @@ export function navItems(lang: Lang): NavItem[] {
   const section = (id: string) => `${home}#${id}`;
   return [
     { label: labels.projects, href: section('projects'), section: 'projects' },
+    { label: labels.books, href: section('books'), section: 'books' },
     { label: labels.freelance, href: pathOf('freelance'), section: 'offer', pages: ['freelance'] },
     {
       label: labels.mentoring,
@@ -29,7 +30,6 @@ export function navItems(lang: Lang): NavItem[] {
       pages: ['mentoring', 'mentoringSq'],
     },
     { label: labels.about, href: section('about'), section: 'about' },
-    { label: labels.skills, href: section('skills'), section: 'skills' },
     { label: labels.contact, href: section('contact'), section: 'contact' },
   ];
 }

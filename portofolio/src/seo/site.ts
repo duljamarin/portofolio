@@ -5,10 +5,13 @@
 
 import { contact, profiles } from '../data/contact';
 import { roles } from '../data/experience';
-import type { Lang } from '../data/lang';
+import { COUNTRY_SQ, type Lang } from '../data/lang';
 import { formatMoney, mentoringPrices } from '../data/mentoring';
 
 export const SITE_URL = 'https://marindulja.com'; // no trailing slash
+
+/** Printed in the nav: the address without the protocol. */
+export const SITE_NAME = SITE_URL.replace('https://', '');
 
 export const PERSON = {
   name: 'Marin Dulja',
@@ -35,6 +38,7 @@ export const SERVICE_AREAS = { continents: ['Europe'], countries: ['United State
 export const MENTORING_AREAS = ['Albania', 'Kosovo'];
 
 export const OG_LOCALE: Record<Lang, string> = { en: 'en_US', sq: 'sq_AL' };
+export const countryNameIn = (lang: Lang) => (lang === 'sq' ? COUNTRY_SQ[PERSON.countryName] : PERSON.countryName);
 /** First breadcrumb, in the page language. */
 export const HOME_LABEL: Record<Lang, string> = { en: 'Home', sq: 'Kreu' };
 

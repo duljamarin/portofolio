@@ -1,6 +1,6 @@
-// Skills, grouped. The Skills marquee (row 1: backend, row 2: the rest), the
+// Skills, grouped. The TechMarquee (row 1: backend, row 2: the rest), the
 // freelance page stack lists and the Person JSON-LD (knowsAbout) read this.
-// Icons live in Skills.tsx, keyed by name.
+// Icons live in TechIcon.tsx, keyed by name.
 
 export type SkillGroup = { id: 'backend' | 'data' | 'frontend'; label: string; skills: string[] };
 
@@ -25,7 +25,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'data',
     label: 'Data and messaging',
-    skills: ['PostgreSQL', 'MongoDB', 'SQL Server', 'RabbitMQ', 'Kafka', 'WebSocket / STOMP'],
+    skills: ['PostgreSQL', 'MongoDB', 'SQL Server', 'RabbitMQ', 'Kafka', 'WebSocket and STOMP'],
   },
   {
     id: 'frontend',

@@ -20,12 +20,11 @@ export type Certification = {
   height: number;
   meta?: string;
   verifyUrl?: string;
-  stat?: { value: string; label: string };
 };
 
 export const education: Degree[] = [
-  { degree: 'Bachelor of Computer Science', school: 'University of Tirana', grade: '8.18/10', period: '2015 – 2018', url: 'https://www.unitir.edu.al/' },
-  { degree: 'MSc. of Computer Science', school: 'University of Tirana', grade: '8.1/10', period: '2018 – 2020', url: 'https://www.unitir.edu.al/' },
+  { degree: 'Bachelor of Computer Science', school: 'University of Tirana', grade: '8.18/10', period: '2015 to 2018', url: 'https://www.unitir.edu.al/' },
+  { degree: 'MSc. of Computer Science', school: 'University of Tirana', grade: '8.1/10', period: '2018 to 2020', url: 'https://www.unitir.edu.al/' },
 ];
 
 export const certifications: Certification[] = [
@@ -41,13 +40,12 @@ export const certifications: Certification[] = [
   },
   {
     issuer: 'TestGorilla',
-    title: 'TestGorilla: Spring - 98th Percentile',
+    title: 'TestGorilla: Spring, 98th percentile',
     image: '/testgorilla-spring.webp',
     alt: 'TestGorilla Spring assessment, verified result, 98th percentile',
     width: 800,
     height: 537,
-    meta: 'Verified result · valid through August 2028',
-    stat: { value: '98th', label: 'percentile' },
+    meta: 'Verified result, valid through August 2028',
   },
   {
     issuer: 'micro1',
@@ -56,7 +54,7 @@ export const certifications: Certification[] = [
     alt: "micro1 certificate: Marin Dulja had an outstanding performance during micro1's AI interview",
     width: 800,
     height: 518,
-    meta: 'Outstanding performance in the AI interview · December 2026',
+    meta: 'Outstanding performance in the AI interview, December 2026',
   },
 ];
 

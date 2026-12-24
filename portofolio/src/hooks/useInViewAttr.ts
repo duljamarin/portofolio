@@ -20,3 +20,22 @@ export function useInViewAttr(ref: RefObject<HTMLElement | null>, rootMargin = '
     return () => observer.disconnect();
   }, [ref, rootMargin]);
 }
+
+/** Sets data-seen="false" while the element is below the viewport, then "true" once and for good. */
+export function useSeenAttr(ref: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    el.dataset.seen = 'false';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.seen = 'true';
+        observer.disconnect();
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+}

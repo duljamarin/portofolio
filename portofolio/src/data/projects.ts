@@ -1,138 +1,146 @@
-// Portfolio projects data for the app.
-// Each project includes title, description, links, tags and type.
-// One screenshot per project (gallery[0]); the deck and the gallery modal both read it.
-// Projects without a screenshot use a backend-themed Unsplash photo (free Unsplash License).
+// Portfolio projects. The home deck shows all of them; the freelance page shows the featured ones.
 // Every image carries its intrinsic size so <img> gets width/height (no layout shift).
-const unsplash = (id: string, height: number): ProjectImage => ({
-  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=70`,
-  width: 1200,
-  height,
-});
 
 export type ProjectImage = { src: string; width: number; height: number };
 
 export type Project = {
+  name: string;
+  /** Who the work was for. */
+  role: string;
+  /** Card heading in the deck. */
   title: string;
   description: string;
-  gallery?: ProjectImage[];
-  video?: string;
-  links: { label: string; url: string }[];
+  /** Shorter text for the freelance page. */
+  short?: string;
+  /** Technology names; TechIcon.tsx maps each one to its logo. */
   tags: string[];
-  type: 'main' | 'fullstack' | 'contractor';
-  /** Card label shown above the title; falls back to the type label. */
-  label?: string;
-  /** Headline numbers. The row is not rendered when empty. */
+  /** Projects without a screenshot show these logos instead. */
+  gallery?: ProjectImage[];
+  logos?: string[];
   metrics?: { value: string; label: string }[];
+  links: { label: string; url: string }[];
+  type: 'main' | 'fullstack' | 'contractor';
   /** Shown under "Selected projects" on the freelance page. */
   featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    title: 'xBratAI: AI-Driven Alerts Platform at Adus Technologies',
-    description: 'Real-time signal-detection and alerting pipeline (RabbitMQ, WebSockets, PostgreSQL, MongoDB) identifying multi-indicator confluences and delivering sub-second alerts to 10,000+ day traders across crypto, forex, and futures. Shipped Stripe subscription billing, community chat, and OneSignal push notifications; delivered 70+ end-to-end tasks in 7 months while cutting post-deployment regressions by 40% through targeted integration test coverage.',
+    name: 'xBratAI',
+    role: 'Contractor, ADUS Technologies',
+    title: 'xBratAI: trading alerts in under a second',
+    description:
+      'For a day trader, a late signal is useless. I built the pipeline that detects signals across crypto, forex and futures and delivers them live. I also shipped Stripe billing, community chat and push notifications.',
+    short:
+      'Trading alerts in under a second, across crypto, forex and futures. 70+ tasks in 7 months, and about 40% fewer regressions after deployment.',
+    tags: ['Java', 'Spring Boot', 'RabbitMQ', 'WebSockets', 'PostgreSQL', 'MongoDB', 'Stripe'],
     gallery: [{ src: '/xbrat-ai.webp', width: 960, height: 456 }],
-    featured: true,
-    links: [
-      { label: 'Live Site', url: 'https://xbratai.com/' }
-    ],
-    tags: ['Backend', 'Java', 'Spring Boot', 'MongoDB', 'PostgreSQL', 'RabbitMQ', 'WebSockets', 'Stripe', 'Contractor'],
-    type: 'contractor',
-    label: 'Contractor · ADUS Technologies',
     metrics: [
       { value: '10,000+', label: 'day traders' },
       { value: '-40%', label: 'regressions' },
+      { value: '70+', label: 'tasks in 7 months' },
     ],
+    links: [{ label: 'Open xbratai.com', url: 'https://xbratai.com/' }],
+    type: 'contractor',
+    featured: true,
   },
   {
-    title: 'Personal Finance Tracker: Solo-Built SaaS',
+    name: 'Personal Finance Tracker',
+    role: 'My own product, built alone',
+    title: 'Personal Finance Tracker: a live SaaS',
     description:
-      'A production subscription SaaS for personal finance, architected and shipped solo: React 19 + Vite + Tailwind frontend on a Supabase backend (PostgreSQL, Auth, Edge Functions), with a 15-table schema across 52 versioned migrations. Per-user data isolation via 28 Row-Level Security policies, with plan limits, default-data provisioning, and denormalised totals enforced by 16 Postgres triggers. Full billing lifecycle on Paddle across 5+ Supabase Edge Functions (webhook verification, entitlement checks, customer-portal provisioning, failed-payment recovery, GDPR deletion), plus a Recharts analytics surface, English/Albanian i18n, and an SEO prerender pipeline.',
+      "I did all of it: architecture, frontend, database, billing and deployment. The database itself keeps each user's data separate, and billing covers failed payments, plan limits and GDPR deletion. In English and Albanian.",
+    short:
+      'A live subscription SaaS: React 19, Supabase and PostgreSQL, with Paddle billing and 52 versioned migrations.',
+    tags: ['React 19', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Paddle'],
     gallery: [
       { src: '/personal-finances-1.webp', width: 960, height: 600 },
       { src: '/personal-finances-2.webp', width: 960, height: 5189 },
     ],
-    featured: true,
-    links: [
-      { label: 'Live Site', url: 'https://personal-finances.app/' },
-      { label: 'GitHub', url: 'https://github.com/duljamarin/personal-finance-tracker' }
-    ],
-    tags: ['SaaS', 'React', 'Vite', 'Tailwind', 'Supabase', 'PostgreSQL', 'Paddle Billing', 'Row-Level Security'],
-    type: 'fullstack',
-    label: 'Fullstack · Solo SaaS',
     metrics: [
-      { value: '52', label: 'versioned migrations' },
-      { value: '28', label: 'RLS policies' },
-      { value: '5+', label: 'edge functions' },
+      { value: '28', label: 'security policies' },
+      { value: '52', label: 'migrations' },
+      { value: '16', label: 'database triggers' },
     ],
-  },
-  {
-    title: 'Tiger Project at Candidatis',
-    description: 'Web Crawler developed for Candidatis.net, automating job ads data extraction and processing',
-    gallery: [{ src: '/tiger-candidatis.webp', width: 947, height: 807 }],
-    featured: true,
     links: [
-      { label: 'Candidatis Crawler Website', url: 'https://www.candidatis.net/technologie.html' }
+      { label: 'Open the app', url: 'https://personal-finances.app/' },
+      { label: 'Code on GitHub', url: 'https://github.com/duljamarin/personal-finance-tracker' },
     ],
-    tags: ['Backend', 'Web Crawler', 'Java', 'Spring Boot', 'Contractor'],
-    type: 'contractor',
-  },
-  {
-    title: 'Wikloud',
-    description: 'Microservice architecture backend for Sabanet Albania, using Spring Cloud and Spring Boot. Alarm management system for MyPumaSecurity, enabling monitoring and control of alarm systems.',
-    gallery: [{ src: '/wikloud-pumasecurity.webp', width: 517, height: 787 }],
+    type: 'fullstack',
     featured: true,
-    links: [
-      { label: 'PumaSecurity', url: 'https://www.pumasecurity.it/wellmakers/' },
-      { label: 'Company', url: 'https://www.sabanet.it/' }
-    ],
-    tags: ['Full Time Job', 'Spring Cloud', 'Spring Boot', 'Microservices', 'Alarm Management'],
-    type: 'main',
-    label: 'Full-time · Sabanet',
   },
   {
-    title: 'The Literary Heaven',
+    name: 'Tiger',
+    role: 'Contractor, Candidatis',
+    title: 'Tiger: a crawler that keeps job ads fresh',
     description:
-      'A fullstack bookstore e-commerce platform featuring complete online shopping functionality with product browsing, cart management, and checkout flow. Built with React and Tailwind CSS for a modern, responsive interface, powered by Supabase for authentication and data management.',
+      'It extracts and processes job ads for a platform that serves Austria and Germany. I was the sole backend engineer, I made the crawler faster, and I mentored a junior developer.',
+    short:
+      'A crawler that keeps job ads fresh for Austria and Germany. I was the sole backend engineer and cut its runtime by 30%.',
+    tags: ['Java', 'Spring Boot', 'RabbitMQ', 'GraphQL', 'Docker'],
+    gallery: [{ src: '/tiger-candidatis.webp', width: 947, height: 807 }],
+    metrics: [{ value: '-30%', label: 'crawler runtime' }],
+    links: [{ label: 'Open candidatis.net', url: 'https://www.candidatis.net/technologie.html' }],
+    type: 'contractor',
+    featured: true,
+  },
+  {
+    name: 'Wikloud',
+    role: 'Full-time, Sabanet',
+    title: 'Wikloud: alarm control for PumaSecurity',
+    description:
+      'The microservice backend behind an app that monitors and controls alarm systems. I moved services from Java 11 to Java 17 and built a new one for third-party APIs.',
+    short:
+      'The Spring Cloud microservice backend behind an app that monitors and controls alarm systems for PumaSecurity.',
+    tags: ['Java', 'Spring Boot', 'Spring Cloud', 'RabbitMQ', 'Docker'],
+    gallery: [{ src: '/wikloud-pumasecurity.webp', width: 517, height: 787 }],
+    metrics: [{ value: '8+', label: 'services moved to Java 17' }],
+    links: [{ label: 'Open pumasecurity.it', url: 'https://www.pumasecurity.it/wellmakers/' }],
+    type: 'main',
+    featured: true,
+  },
+  {
+    name: 'The Literary Heaven',
+    role: 'Full-stack project',
+    title: 'The Literary Heaven: an online bookstore',
+    description: 'A full shop, from browsing to cart to checkout, with accounts and data on Supabase.',
+    tags: ['React', 'Tailwind CSS', 'Supabase'],
     gallery: [{ src: '/the-literary-heaven-1.webp', width: 960, height: 392 }],
     links: [
-      { label: 'Live Site', url: 'https://the-literary-heaven.netlify.app/' },
-      { label: 'GitHub', url: 'https://github.com/duljamarin/bookshop-ecommerce' }
+      { label: 'Open the store', url: 'https://the-literary-heaven.netlify.app/' },
+      { label: 'Code on GitHub', url: 'https://github.com/duljamarin/bookshop-ecommerce' },
     ],
-    tags: ['React', 'Tailwind', 'Supabase', 'Full-Stack'],
     type: 'fullstack',
   },
   {
-    title: 'ClearSight Clinic Website',
-    description:
-      'A responsive, production-ready single-page application showcasing modern frontend architecture and UX clarity. Features client-style multi-section layout with proper React Router configuration and Supabase backend integration.',
+    name: 'ClearSight Clinic',
+    role: 'Full-stack project',
+    title: 'ClearSight: a website for an eye clinic',
+    description: 'A responsive single-page site with clear sections, routing and a Supabase backend.',
+    tags: ['React', 'Supabase'],
     gallery: [{ src: '/clearsight-1.webp', width: 960, height: 454 }],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/duljamarin/eye-clinic-app' }
-    ],
-    tags: ['React', 'CSS', 'Supabase'],
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/duljamarin/eye-clinic-app' }],
     type: 'fullstack',
   },
   {
-    title: 'Therapism',
-    description: 'Mental health platform, built with Java, Spring Boot, PostgreSQL, and Spring AI.',
-    gallery: [unsplash('photo-1558494949-ef010cbdcc31', 673)],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/duljamarin/Therapism' }
-    ],
-    tags: ['Personal Project', 'Java', 'Spring Boot', 'PostgreSQL', 'Spring AI', 'Backend'],
+    name: 'Therapism',
+    role: 'Personal project, backend',
+    title: 'Therapism: a mental health platform',
+    description:
+      'A backend that connects a Spring Boot service to AI models through Spring AI, with PostgreSQL for the data.',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Spring AI'],
+    logos: ['Java', 'Spring Boot', 'PostgreSQL'],
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/duljamarin/Therapism' }],
     type: 'main',
-    label: 'Personal project · Backend',
   },
   {
-    title: 'Quotes Social Network',
-    description: 'Quote sharing platform with authentication, posting, commenting, and liking features.',
-    gallery: [unsplash('photo-1555066931-4365d14bab8c', 800)],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/duljamarin/QuotesSocialNetworkBE' }
-    ],
-    tags: ['Personal Project', 'Social Network', 'Backend', 'Java', 'API integration', 'Spring Boot', 'Hibernate', 'JPA'],
+    name: 'Quotes Social Network',
+    role: 'Personal project, backend',
+    title: 'Quotes: a small social network',
+    description: 'Share a quote, comment on it, like it. Authentication, posts, comments and likes behind one API.',
+    tags: ['Java', 'Spring Boot', 'Hibernate', 'REST'],
+    logos: ['Java', 'Hibernate', 'Spring Boot'],
+    links: [{ label: 'Code on GitHub', url: 'https://github.com/duljamarin/QuotesSocialNetworkBE' }],
     type: 'main',
-    label: 'Personal project · Backend',
   },
 ];

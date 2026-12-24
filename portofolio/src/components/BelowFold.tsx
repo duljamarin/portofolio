@@ -1,12 +1,11 @@
 import React from 'react';
+import TechMarquee from './TechMarquee';
 import HowIBuild from './HowIBuild';
 import Projects from './Projects';
+import Books from './Books';
 import Offer from './Offer';
 import Mentoring from './Mentoring';
 import About from './About';
-import Skills from './Skills';
-import TestimonialsSection from './TestimonialsSection';
-import EducationSection from './EducationSection';
 import Contact from './Contact';
 import Footer from './Footer';
 
@@ -16,14 +15,13 @@ import Footer from './Footer';
  */
 const BelowFold: React.FC = () => (
   <>
+    <TechMarquee />
     <HowIBuild />
     <Projects />
+    <Books />
     <Offer />
     <Mentoring />
     <About />
-    <Skills />
-    <TestimonialsSection />
-    <EducationSection />
     <Contact />
     <Footer />
   </>

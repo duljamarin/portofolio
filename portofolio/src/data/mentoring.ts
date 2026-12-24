@@ -6,7 +6,7 @@ import type { FaqItem, Identity } from '../types';
 import { contact, profiles } from './contact';
 import { azureCertificationName, university } from './education';
 import { contractCountriesText, experienceYearsLabel } from './experience';
-import { NO_BREAK_SPACE, type Lang } from './lang';
+import type { Lang } from './lang';
 import { menteeTestimonial } from './testimonials';
 
 /* ============================================
@@ -31,15 +31,15 @@ const CURRENCY_LABEL: Record<Money['currency'], string> = { EUR: 'EUR', ALL: 'le
 /** "15 EUR", "1500 lekë". */
 export const formatMoney = ({ amount, currency }: Money) => `${amount} ${CURRENCY_LABEL[currency]}`;
 
-const PER_HOUR: Record<Lang, { main: string; local: string }> = {
-  en: { main: ' / h', local: ' / hour' },
-  sq: { main: ' / orë', local: ' / orë' },
-};
+const PER_HOUR: Record<Lang, string> = { en: ', per hour', sq: ', në orë' };
 
-/** Price as printed on an offer card: "22 EUR / h", "2000 lekë / hour". */
-export const priceLabel = (id: PriceId, which: 'main' | 'local', lang: Lang) => {
+const OR: Record<Lang, string> = { en: 'or', sq: 'ose' };
+
+/** Price as printed on an offer: EUR first in English, lekë first in Albanian. */
+export const priceLines = (id: PriceId, lang: Lang) => {
   const price = mentoringPrices[id];
-  return formatMoney(price[which]) + (price.perHour ? PER_HOUR[lang][which] : '');
+  const [first, second] = lang === 'sq' ? [price.local, price.main] : [price.main, price.local];
+  return { big: formatMoney(first), small: `${OR[lang]} ${formatMoney(second)}${price.perHour ? PER_HOUR[lang] : ''}` };
 };
 
 const mockEur = formatMoney(mentoringPrices.mock.main);
@@ -56,8 +56,9 @@ export type Offer = {
   title: string;
   bullets?: string[];
   text?: string;
-  topics?: { name: string; highlight?: boolean }[];
-  cta: { label: string; href: string; variant: 'gold' | 'ghost' };
+  /** Shown with logos, then the rest as a sentence. */
+  topics?: { logos: string[]; more: string };
+  cta: { label: string; href: string };
   featured?: boolean;
 };
 
@@ -79,32 +80,28 @@ const bookingChannels = (emailSubject: string): Channel[] => [
 ];
 
 export type MentoringCopy = {
-  /** Home page section. */
-  label: string;
-  heading: { before: string; highlight: string; after: string };
-  sub: string;
-  homeLinks: { details: string; albanian: string };
-  topicsLabel: string;
   offers: Offer[];
   steps: { title: string; text: string }[];
   book: { id: string; heading: string; channels: Channel[] };
   /** /mentoring/ and /sq/mentorim-java/. */
   page: {
     languageSwitch: string;
-    eyebrow: string;
-    h1: (person: Identity) => string;
+    h1: (person: Identity) => { before: string; highlight: string; after: string };
     lede: string;
     whoHeading: string;
-    who: string[];
+    /** What the interviewer asks in the hero scene. */
+    questions: string[];
+    who: { title: string; text: string }[];
     offersHeading: string;
     mockHeading: string;
     mockText: string;
     trainingHeading: string;
-    trainingText: string[];
+    trainingText: string;
     bookHeading: string;
     mentorHeading: string;
     mentorText: (person: Identity) => string[];
-    quote?: { text: string; cite: string };
+    /** Shown after the mentee's name. */
+    quoteCite: string;
     links: { home: string; freelance: string };
     faqHeading: string;
     faq: FaqItem[];
@@ -113,28 +110,14 @@ export type MentoringCopy = {
   };
 };
 
-const TOPICS_EN = [
-  { name: 'Java' },
-  { name: 'OOP' },
-  { name: 'Spring Boot' },
-  { name: 'SQL' },
-  { name: 'Hibernate' },
-  { name: 'Microservices basics', highlight: true },
-];
-
-const TOPICS_SQ = [...TOPICS_EN.slice(0, -1), { name: 'Bazat e mikroshërbimeve', highlight: true }];
+const TOPIC_LOGOS = ['Java', 'Spring Boot', 'Hibernate'];
 
 export const mentoringCopy: Record<Lang, MentoringCopy> = {
   en: {
-    label: 'Mentoring',
-    heading: { before: 'Mock interviews and ', highlight: 'Java training', after: ', 1:1.' },
-    sub: `For students and junior developers getting ready for their first Java role. Taught from ${experienceYearsLabel('en')} years of real production work. 100% online.`,
-    homeLinks: { details: 'Session format, prices and FAQ', albanian: 'Mentorim Java në shqip' },
-    topicsLabel: 'Topics',
     offers: [
       {
         id: 'mock',
-        label: `Start here · ${MOCK_MINUTES} min`,
+        label: `Start here, ${MOCK_MINUTES} min`,
         title: 'Mock interview',
         bullets: [
           'A realistic Java and Spring Boot technical interview',
@@ -142,7 +125,7 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
           'A written summary of your strengths and gaps after the session',
           `The price is credited back if you continue with ${LESSONS_FOR_CREDIT}+ lessons`,
         ],
-        cta: { label: 'Book a mock interview', href: '#book', variant: 'gold' },
+        cta: { label: 'Book a mock interview', href: '#book' },
         featured: true,
       },
       {
@@ -150,8 +133,8 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
         label: 'First session free',
         title: '1:1 training',
         text: 'The free first session covers your goals, background and current knowledge, and ends with a study plan built for you.',
-        topics: TOPICS_EN,
-        cta: { label: 'Book your free first session', href: '#book', variant: 'ghost' },
+        topics: { logos: TOPIC_LOGOS, more: 'Plus OOP, SQL and the basics of microservices' },
+        cta: { label: 'Book your free first session', href: '#book' },
       },
     ],
     steps: [
@@ -162,31 +145,27 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
     book: { id: 'book', heading: 'Book on the channel you prefer', channels: bookingChannels('Mock interview') },
     page: {
       languageSwitch: 'Lexo në shqip',
-      eyebrow: 'Mentoring · 100% online',
-      h1: (person) => `Java Mentor${NO_BREAK_SPACE}· ${person.countryName}`,
+      h1: (person) => ({ before: 'Java ', highlight: 'Mentor', after: `, ${person.countryName}` }),
+      questions: ['What does @Transactional do?', 'Okay. But why?', 'Production is down. What do you check first?'],
       lede: `Mock interviews and 1:1 Java training for students and junior developers getting ready for their first Java role. Taught from ${experienceYearsLabel('en')} years of real production work. 100% online, in Albanian or English.`,
       whoHeading: 'Who it is for',
       who: [
-        'Students getting ready for their first technical interview for a Java role.',
-        'Junior developers entering the job market or aiming for a mid-level role who want a clear written read on their strengths and gaps.',
-        'Students: sessions are 100% online and priced in both lekë and EUR.',
+        { title: 'Students', text: 'You are getting ready for your first technical interview for a Java role.' },
+        { title: 'Junior developers', text: 'You are entering the job market or aiming for a mid-level role, and you want a clear written read on your strengths and gaps.' },
+        { title: 'From anywhere', text: 'Sessions are 100% online and priced in both lekë and EUR.' },
       ],
       offersHeading: 'Two ways to work together',
       mockHeading: 'Java mock interview: what the session looks like',
       mockText: `The mock interview is a realistic ${MOCK_MINUTES}-minute Java and Spring Boot technical interview. It works for a first job and for a junior developer aiming at a mid-level role. After the session you get a written summary of your strengths and gaps, so you know exactly what to work on next. If you continue with ${LESSONS_FOR_CREDIT}+ lessons, the ${mockEur} is credited back.`,
       trainingHeading: 'Spring Boot training and Java lessons, 1:1',
-      trainingText: [
-        `Training is one to one and built around you. The first session is free: we go through your goals, background and current knowledge, and you leave with a study plan built for you. Lessons after that are ${trainingEur} per hour and cover Java, OOP, Spring Boot, SQL, Hibernate and the basics of microservices.`,
-      ],
+      trainingText: `Training is one to one and built around you. The first session is free: we go through your goals, background and current knowledge, and you leave with a study plan built for you. Lessons after that are ${trainingEur} per hour and cover Java, OOP, Spring Boot, SQL, Hibernate and the basics of microservices.`,
       bookHeading: 'How to book',
       mentorHeading: 'Your mentor',
       mentorText: (person) => [
         `I'm ${person.name}, a backend-focused full-stack developer from ${person.city}, ${person.countryName}, with ${experienceYearsLabel('en')} years of professional Java, Kotlin and Spring Boot work on banking, trading and SaaS products, as a contractor for companies in ${contractCountriesText('en')}. At Candidatis, besides being the sole backend engineer, I mentored a junior developer.`,
         `I hold a BSc and an MSc in Computer Science from the ${university.name} and the ${azureCertificationName} certification.`,
       ],
-      quote: menteeTestimonial.pullQuote
-        ? { text: menteeTestimonial.pullQuote, cite: `${menteeTestimonial.name}, ${menteeTestimonial.role}, mentored at Candidatis` }
-        : undefined,
+      quoteCite: `${menteeTestimonial.role}, mentored at Candidatis`,
       links: {
         home: 'See my projects, experience and certifications',
         freelance: 'Hiring for a company instead? How I work as a freelance Java developer on remote B2B contracts',
@@ -223,15 +202,10 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
   },
 
   sq: {
-    label: 'Mentorim',
-    heading: { before: 'Intervista provë dhe ', highlight: 'trajnim Java', after: ', një me një.' },
-    sub: `Për studentë dhe zhvillues junior që përgatiten për punën e parë me Java. Mësimet bazohen në ${experienceYearsLabel('sq')} vite punë reale. 100% online.`,
-    homeLinks: { details: 'Formati, çmimet dhe pyetjet', albanian: 'Mentorim Java në shqip' },
-    topicsLabel: 'Temat',
     offers: [
       {
         id: 'mock',
-        label: `Fillo këtu · ${MOCK_MINUTES} min`,
+        label: `Fillo këtu, ${MOCK_MINUTES} min`,
         title: 'Intervistë pune provë',
         bullets: [
           'Një intervistë teknike realiste për Java dhe Spring Boot',
@@ -239,7 +213,7 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
           'Pas seancës, një përmbledhje me shkrim e pikave të forta dhe të mangësive',
           `Çmimi të zbritet nëse vazhdon me ${LESSONS_FOR_CREDIT}+ mësime`,
         ],
-        cta: { label: 'Rezervo intervistën provë', href: '#book', variant: 'gold' },
+        cta: { label: 'Rezervo intervistën provë', href: '#book' },
         featured: true,
       },
       {
@@ -247,8 +221,8 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
         label: 'Seanca e parë falas',
         title: 'Trajnim 1:1',
         text: 'Seanca e parë falas mbulon qëllimet, përvojën dhe njohuritë e tua, dhe mbyllet me një plan studimi të ndërtuar për ty.',
-        topics: TOPICS_SQ,
-        cta: { label: 'Rezervo seancën e parë falas', href: '#book', variant: 'ghost' },
+        topics: { logos: TOPIC_LOGOS, more: 'Edhe OOP, SQL dhe bazat e mikroshërbimeve' },
+        cta: { label: 'Rezervo seancën e parë falas', href: '#book' },
       },
     ],
     steps: [
@@ -259,29 +233,27 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
     book: { id: 'book', heading: 'Rezervo në kanalin që preferon', channels: bookingChannels('Intervistë provë') },
     page: {
       languageSwitch: 'Read in English',
-      eyebrow: 'Mentorim · 100% online',
-      h1: () => 'Mentor Java në Shqipëri',
+      h1: () => ({ before: 'Mentor ', highlight: 'Java', after: ' në Shqipëri' }),
+      questions: ['Çfarë bën @Transactional?', 'Mirë. Po pse?', 'Aplikacioni ra në prodhim. Çfarë kontrollon së pari?'],
       lede: `Intervista pune provë dhe trajnim 1:1 në Java dhe Spring Boot, për studentë dhe zhvillues junior në Shqipëri dhe Kosovë që po përgatiten për punën e parë me Java. Mësimet bazohen në ${experienceYearsLabel('sq')} vite përvojë profesionale si zhvillues backend. 100% online, në shqip ose në anglisht.`,
       whoHeading: 'Për kë është',
       who: [
-        'Studentë që duan të jenë gati për intervistën e parë teknike për një punë me Java.',
-        'Zhvillues junior që përgatiten për tregun e punës si dhe zhvilues që përgatiten një pozicion mid-level dhe duan një vlerësim të qartë, me shkrim, të pikave të forta dhe të mangësive.',
-        'Studentë nga Shqipëria dhe Kosova: seancat janë 100% online, me çmime në lekë dhe në euro.',
+        { title: 'Studentë', text: 'Do të jesh gati për intervistën e parë teknike për një punë me Java.' },
+        { title: 'Zhvillues junior', text: 'Po hyn në tregun e punës ose synon një pozicion mid-level, dhe do një vlerësim të qartë, me shkrim, të pikave të forta dhe të mangësive.' },
+        { title: 'Shqipëri dhe Kosovë', text: 'Seancat janë 100% online, me çmime në lekë dhe në euro.' },
       ],
       offersHeading: 'Dy mënyra për të punuar bashkë',
       mockHeading: 'Intervistë pune Java: si zhvillohet',
       mockText: `Intervista provë është një intervistë teknike realiste për Java dhe Spring Boot, ${MOCK_MINUTES} minuta e gjatë. Vlen për punën e parë, por edhe për zhvillues junior që synojnë një pozicion mid-level. Pas seancës merr me shkrim pikat e forta dhe mangësitë e tua, që të dish saktë ku të fokusohesh. Nëse vazhdon me ${LESSONS_FOR_CREDIT} ose më shumë mësime, pagesa e intervistës (${mockLek} ose ${mockEur}) të zbritet nga mësimet.`,
       trainingHeading: 'Trajnim Spring Boot dhe Java, një me një',
-      trainingText: [
-        `Trajnimi bëhet një me një dhe ndërtohet rreth teje. Seanca e parë është falas: flasim për qëllimet, përvojën dhe njohuritë që ke, dhe në fund merr një plan studimi të ndërtuar vetëm për ty. Pas saj, mësimet kushtojnë ${trainingLek} (${trainingEur}) në orë dhe mbulojnë Java, OOP, Spring Boot, SQL, Hibernate dhe bazat e mikroshërbimeve.`,
-        'Nëse po kërkon një kurs Java online, ky është alternativa një me një: punojmë bashkë live, sipas planit tënd, jo sipas një programi të njëjtë për të gjithë.',
-      ],
+      trainingText: `Trajnimi bëhet një me një dhe ndërtohet rreth teje. Seanca e parë është falas: flasim për qëllimet, përvojën dhe njohuritë që ke, dhe në fund merr një plan studimi të ndërtuar vetëm për ty. Pas saj, mësimet kushtojnë ${trainingLek} (${trainingEur}) në orë dhe mbulojnë Java, OOP, Spring Boot, SQL, Hibernate dhe bazat e mikroshërbimeve. Nëse po kërkon një kurs Java online, ky është alternativa një me një: punojmë bashkë live, sipas planit tënd, jo sipas një programi të njëjtë për të gjithë.`,
       bookHeading: 'Si rezervon',
       mentorHeading: 'Kush jam',
       mentorText: (person) => [
         `Jam ${person.name}, zhvillues full-stack me fokus te backend-i, me bazë në ${person.city}. Kam ${experienceYearsLabel('sq')} vite përvojë profesionale me Java, Kotlin dhe Spring Boot, në projekte për banka, trading dhe SaaS, si kontraktor për kompani në ${contractCountriesText('sq')}. Te Candidatis, përveç punës si i vetmi inxhinier backend, kam qenë mentor i një zhvilluesi junior.`,
         `Kam diplomë Bachelor dhe Master Shkencor në Informatikë nga Universiteti i Tiranës, si dhe certifikimin ${azureCertificationName}.`,
       ],
+      quoteCite: 'zhvillues softueri, e kam mentoruar te Candidatis',
       links: {
         home: 'Shiko projektet dhe përvojën time (në anglisht)',
         freelance: 'Për kompani: si punoj si zhvillues Java freelance (në anglisht)',
@@ -317,6 +289,3 @@ export const mentoringCopy: Record<Lang, MentoringCopy> = {
     },
   },
 };
-
-/** The home page section is English. */
-export const mentoring = mentoringCopy.en;
