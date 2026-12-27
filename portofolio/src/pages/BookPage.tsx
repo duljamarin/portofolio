@@ -62,7 +62,7 @@ const BookPage: React.FC = () => (
 
       <PageSection title={bookPage.authorHeading} gold={-2}>
         {bookPage.author.map((paragraph) => <p key={paragraph} className="lede">{paragraph}</p>)}
-        <CrossLinks links={[{ href: pathOf('home'), label: bookPage.authorLink, hrefLang: 'en' }]} />
+        <CrossLinks links={[{ href: pathOf('home'), label: bookPage.authorLink, hrefLang: 'en' }, { href: pathOf('ebooks'), label: 'Ku të gjesh ebook dhe libra të tjerë në shqip' }]} />
       </PageSection>
 
       <PageSection title={bookPage.faqHeading} className="band">

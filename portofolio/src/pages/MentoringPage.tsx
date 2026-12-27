@@ -97,7 +97,7 @@ const MentoringPage: React.FC = () => {
 
       <PageSection title={page.faqHeading} gold={1}>
         <FaqList items={page.faq} />
-        <CrossLinks links={guidesIn(lang).filter((route) => route.id !== 'developerRates').map((route) => ({ href: route.path, label: route.primary }))} />
+        <CrossLinks links={guidesIn(lang).filter((route) => route.id !== 'developerRates' && route.id !== 'ebooks').map((route) => ({ href: route.path, label: route.primary }))} />
       </PageSection>
 
       <Footer />

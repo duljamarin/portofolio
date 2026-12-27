@@ -113,7 +113,10 @@ const Eksperimenti: React.FC = () => {
         <div lang="sq">
           <h2>{book.title}</h2>
           <p className="book-text">{book.text}</p>
-          <p><a href={pathOf('book')} className="link">Për librin dhe një fragment</a></p>
+          <p className="link-row">
+            <a href={pathOf('book')} className="link">Për librin dhe një fragment</a>
+            <a href={pathOf('ebooks')} className="link">Ebook dhe libra shqip online</a>
+          </p>
           <div className="book-rating">
             <CountUp value={rating.value} className="book-score" />
             <div>

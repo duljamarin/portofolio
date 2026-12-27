@@ -84,6 +84,8 @@ for (const route of ROUTES) {
   check(body.length >= LIMITS.minBodyTextChars, `visible body text ${body.length} chars (min ${LIMITS.minBodyTextChars})`);
   check(containsKeyword(body, route.primary), 'visible body text contains the primary keyword');
 
+  check(!/\]\((\/|#|https?:)|\*\*/.test(body), 'no unrendered [link](…) or **bold** marks in the text');
+
   const h1s = doc.querySelectorAll('h1');
   check(h1s.length === 1, `exactly one <h1> (found ${h1s.length})`);
   if (h1s.length === 1) check(containsKeyword(textOf(h1s[0]), route.primary), `<h1> "${textOf(h1s[0])}" contains the primary keyword`);

@@ -8,11 +8,11 @@ import { PERSON, pathOf, publishedOf, routeById } from '../seo/site';
 
 const INLINE_MARKS = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 
-/** Text with `code`, **bold** and [label](href) turned into elements. */
+/** Text with `code`, **bold** and [label](href) turned into elements; bold can contain the others. */
 const Inline: React.FC<{ text: string }> = ({ text }) =>
   text.split(INLINE_MARKS).map((part, i) => {
     if (part.startsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>;
-    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('**')) return <strong key={i}><Inline text={part.slice(2, -2)} /></strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!link) return part;
     const external = link[2].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};

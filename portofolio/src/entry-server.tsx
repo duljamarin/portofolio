@@ -14,6 +14,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import BecomeProgrammerEnPage from './pages/guides/BecomeProgrammerEnPage';
 import BecomeProgrammerPage from './pages/guides/BecomeProgrammerPage';
 import DeveloperRatesPage from './pages/guides/DeveloperRatesPage';
+import EbooksPage from './pages/guides/EbooksPage';
 import InterviewQuestionsEnPage from './pages/guides/InterviewQuestionsEnPage';
 import InterviewQuestionsPage from './pages/guides/InterviewQuestionsPage';
 import ProgrammerSalaryEnPage from './pages/guides/ProgrammerSalaryEnPage';
@@ -33,6 +34,7 @@ const PAGES: Record<PageId, ComponentType> = {
   programmerSalaryEn: ProgrammerSalaryEnPage,
   developerRates: DeveloperRatesPage,
   transactional: TransactionalPage,
+  ebooks: EbooksPage,
   book: BookPage,
   notFound: NotFoundPage,
 };

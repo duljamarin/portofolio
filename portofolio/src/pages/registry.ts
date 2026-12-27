@@ -19,6 +19,7 @@ export const PAGE_MODULES: Record<PageId, string> = {
   programmerSalaryEn: 'src/pages/guides/ProgrammerSalaryEnPage.tsx',
   developerRates: 'src/pages/guides/DeveloperRatesPage.tsx',
   transactional: 'src/pages/guides/TransactionalPage.tsx',
+  ebooks: 'src/pages/guides/EbooksPage.tsx',
   book: 'src/pages/BookPage.tsx',
   notFound: 'src/pages/NotFoundPage.tsx',
 };
@@ -36,6 +37,7 @@ export const loadPage: Record<PageId, () => Promise<{ default: ComponentType }>>
   programmerSalaryEn: () => import('./guides/ProgrammerSalaryEnPage'),
   developerRates: () => import('./guides/DeveloperRatesPage'),
   transactional: () => import('./guides/TransactionalPage'),
+  ebooks: () => import('./guides/EbooksPage'),
   book: () => import('./BookPage'),
   notFound: () => import('./NotFoundPage'),
 };

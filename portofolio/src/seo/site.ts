@@ -254,6 +254,21 @@ export const ROUTES = [
     updated: '2026-12-27',
     published: '2026-12-27',
   },
+  {
+    id: 'ebooks',
+    path: '/sq/ebook-shqip/',
+    lang: 'sq',
+    label: 'Ebook shqip',
+    primary: 'Ebook shqip',
+    secondary: ['libra shqip', 'libra shqip online', 'libra shqip falas', 'libra elektronikë shqip'],
+    intent: 'Albanian reader looking for where to buy or read books in Albanian',
+    titleHook: 'Libra shqip online',
+    description:
+      'Ebook shqip dhe libra shqip online: ku t’i blesh, cilat librari dërgojnë në të gjithë botën, klasikë falas dhe si t’i lexosh në telefon ose Kindle.',
+    ogImage: { path: '/og-eksperimenti.jpg', width: 1200, height: 630, alt: 'Kopertina e librit Eksperimenti nga Marin Dulja' },
+    updated: '2026-12-27',
+    published: '2026-12-27',
+  },
 ] as const satisfies readonly RouteConfig[];
 
 export type Route = (typeof ROUTES)[number] & RouteConfig;
