@@ -101,7 +101,7 @@ export const developerRates: Guide = {
   },
   related: [
     { routeId: 'freelance', label: 'Freelance Java developer in Albania' },
-    { routeId: 'programmerSalary', label: 'Paga e programuesit në Shqipëri (in Albanian)' },
+    { routeId: 'programmerSalaryEn', label: 'Software developer salary in Albania' },
     { routeId: 'home', label: 'My projects and experience' },
   ],
 };

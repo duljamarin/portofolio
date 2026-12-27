@@ -3,7 +3,7 @@ import { profiles } from '../data/contact';
 import { gumroadUrl } from '../data/publications';
 import { ui } from '../data/ui';
 import { usePage } from '../pageContext';
-import { PERSON, countryNameIn, guidesIn } from '../seo/site';
+import { PERSON, alternateOf, countryNameIn, guidesIn } from '../seo/site';
 
 const LINKS = [
   { label: 'LinkedIn', href: profiles.linkedin },
@@ -11,8 +11,8 @@ const LINKS = [
   { label: 'Instagram', href: profiles.instagram },
   { label: 'Gumroad', href: gumroadUrl },
 ];
-/** Guides in the page language first, then the others, so every page links to every guide. */
-const FOOTER_GUIDES = { en: [...guidesIn('en'), ...guidesIn('sq')], sq: [...guidesIn('sq'), ...guidesIn('en')] };
+/** Guides in the page language; Albanian pages also list the ones that exist only in English. */
+const FOOTER_GUIDES = { en: guidesIn('en'), sq: [...guidesIn('sq'), ...guidesIn('en').filter((route) => !alternateOf(route))] };
 /** Build year, so the server render and the browser always print the same year. */
 const YEAR = __BUILD_DATE__.slice(0, 4);
 

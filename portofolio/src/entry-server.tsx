@@ -10,9 +10,12 @@ import FreelancePage from './pages/FreelancePage';
 import HomePage from './pages/HomePage';
 import MentoringPage from './pages/MentoringPage';
 import NotFoundPage from './pages/NotFoundPage';
+import BecomeProgrammerEnPage from './pages/guides/BecomeProgrammerEnPage';
 import BecomeProgrammerPage from './pages/guides/BecomeProgrammerPage';
 import DeveloperRatesPage from './pages/guides/DeveloperRatesPage';
+import InterviewQuestionsEnPage from './pages/guides/InterviewQuestionsEnPage';
 import InterviewQuestionsPage from './pages/guides/InterviewQuestionsPage';
+import ProgrammerSalaryEnPage from './pages/guides/ProgrammerSalaryEnPage';
 import ProgrammerSalaryPage from './pages/guides/ProgrammerSalaryPage';
 import TransactionalPage from './pages/guides/TransactionalPage';
 
@@ -22,8 +25,11 @@ const PAGES: Record<PageId, ComponentType> = {
   mentoring: MentoringPage,
   mentoringSq: MentoringPage,
   interviewQuestions: InterviewQuestionsPage,
+  interviewQuestionsEn: InterviewQuestionsEnPage,
   becomeProgrammer: BecomeProgrammerPage,
+  becomeProgrammerEn: BecomeProgrammerEnPage,
   programmerSalary: ProgrammerSalaryPage,
+  programmerSalaryEn: ProgrammerSalaryEnPage,
   developerRates: DeveloperRatesPage,
   transactional: TransactionalPage,
   notFound: NotFoundPage,

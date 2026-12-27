@@ -73,6 +73,7 @@ const GuidePage: React.FC<{ guide: Guide }> = ({ guide }) => {
           title={guide.h1}
           titleClassName="page-title-guide"
           lede={guide.lede}
+          languageSwitch={labels.languageSwitch}
           aside={
             <nav className="guide-contents" aria-label={labels.contents}>
               <p>{labels.contents}</p>
