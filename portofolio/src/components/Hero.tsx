@@ -56,8 +56,8 @@ const Hero: React.FC = () => {
           className="hero-portrait"
           src="/portrait.webp"
           alt={`${PERSON.name}, arms crossed, in a red hoodie with the Albanian eagle`}
-          width={800}
-          height={800}
+          width={766}
+          height={766}
           loading="eager"
           fetchPriority="high"
           decoding="async"
