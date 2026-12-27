@@ -4,7 +4,6 @@
 import { structuredData } from './structuredData';
 import {
   NOT_FOUND,
-  OG_IMAGE,
   OG_LOCALE,
   PERSON,
   SITE_URL,
@@ -12,6 +11,7 @@ import {
   canonical,
   description,
   hreflangLinks,
+  ogImageOf,
   publishedOf,
   title,
   type Route,
@@ -37,7 +37,8 @@ export function renderHead(route: Route | null): string {
   const pageTitle = title(route);
   const pageDescription = description(route);
   const url = canonical(route);
-  const image = `${SITE_URL}${OG_IMAGE.path}`;
+  const ogImage = ogImageOf(route);
+  const image = `${SITE_URL}${ogImage.path}`;
   const other = alternateOf(route);
   const dates = publishedOf(route);
 
@@ -60,15 +61,15 @@ export function renderHead(route: Route | null): string {
     meta('property', 'og:url', url),
     meta('property', 'og:image', image),
     meta('property', 'og:image:type', 'image/jpeg'),
-    meta('property', 'og:image:width', OG_IMAGE.width),
-    meta('property', 'og:image:height', OG_IMAGE.height),
-    meta('property', 'og:image:alt', OG_IMAGE.alt),
+    meta('property', 'og:image:width', ogImage.width),
+    meta('property', 'og:image:height', ogImage.height),
+    meta('property', 'og:image:alt', ogImage.alt),
 
     meta('name', 'twitter:card', 'summary_large_image'),
     meta('name', 'twitter:title', pageTitle),
     meta('name', 'twitter:description', pageDescription),
     meta('name', 'twitter:image', image),
-    meta('name', 'twitter:image:alt', OG_IMAGE.alt),
+    meta('name', 'twitter:image:alt', ogImage.alt),
 
     ...structuredData(route).map((block) => `<script type="application/ld+json">${jsonForScript(block)}</script>`),
   ];

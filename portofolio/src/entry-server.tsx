@@ -6,6 +6,7 @@ import { prerender } from 'react-dom/static';
 import App from './App';
 import type { Lang } from './data/lang';
 import type { PageId } from './pageContext';
+import BookPage from './pages/BookPage';
 import FreelancePage from './pages/FreelancePage';
 import HomePage from './pages/HomePage';
 import MentoringPage from './pages/MentoringPage';
@@ -32,6 +33,7 @@ const PAGES: Record<PageId, ComponentType> = {
   programmerSalaryEn: ProgrammerSalaryEnPage,
   developerRates: DeveloperRatesPage,
   transactional: TransactionalPage,
+  book: BookPage,
   notFound: NotFoundPage,
 };
 

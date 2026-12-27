@@ -35,7 +35,7 @@ export const book = {
   price: '10 €',
   cta: 'Lexo librin',
   href: `${gumroadUrl}l/nzlxz`,
-  note: 'My first book. In Albanian, 91 pages, PDF.',
+  note: 'My first book. In Albanian, 91 pages, PDF and EPUB.',
   /** Checked on Gumroad on 24 December 2026. */
   rating: { value: '5.0', stars: 5, count: 11 },
   /** Verified buyers on Gumroad, quoted as written. */

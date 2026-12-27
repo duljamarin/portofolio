@@ -4,10 +4,12 @@
 // results and risk a manual action.
 
 import type { FaqItem } from '../types';
+import { BOOK_PAGES, bookPage } from '../data/bookPage';
 import { azureCertification, university } from '../data/education';
 import { freelance } from '../data/freelance';
 import { workLanguages } from '../data/languages';
 import { mentoringCopy, mentoringPrices, type PriceId } from '../data/mentoring';
+import { book } from '../data/publications';
 import { services } from '../data/services';
 import { skillNames } from '../data/skills';
 import {
@@ -148,6 +150,30 @@ function mentoringService(route: Route): JsonLd {
   };
 }
 
+function bookData(route: Route): JsonLd {
+  return {
+    '@context': CONTEXT,
+    '@type': 'Book',
+    '@id': `${canonical(route)}#book`,
+    name: book.title,
+    description: bookPage.lede,
+    url: canonical(route),
+    image: `${SITE_URL}${book.cover.src}`,
+    inLanguage: 'sq',
+    numberOfPages: BOOK_PAGES,
+    bookFormat: `${CONTEXT}/EBook`,
+    author: { '@type': 'Person', '@id': PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
+    sameAs: book.href,
+    offers: {
+      '@type': 'Offer',
+      url: book.href,
+      price: parseFloat(book.price),
+      priceCurrency: 'EUR',
+      availability: `${CONTEXT}/InStock`,
+    },
+  };
+}
+
 function article(route: Route, dates: { published: string; updated: string }): JsonLd {
   return {
     '@context': CONTEXT,
@@ -171,6 +197,7 @@ export function structuredData(route: Route): JsonLd[] {
   if (route.id !== 'home') blocks.push(breadcrumbs(route));
   const dates = publishedOf(route);
   if (dates) blocks.push(article(route, dates));
+  if (route.id === 'book') blocks.push(bookData(route), faqPage(bookPage.faq));
   if (route.id === 'freelance') blocks.push(freelanceService(route), faqPage(freelance.faq));
   if (route.id === 'mentoring' || route.id === 'mentoringSq') {
     blocks.push(mentoringService(route), faqPage(mentoringCopy[route.lang].page.faq));

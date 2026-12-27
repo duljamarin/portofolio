@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { prefersReducedMotion } from '../animations';
 import { book, guide, gumroadUrl } from '../data/publications';
+import { pathOf } from '../seo/site';
 import { InterviewScene } from './InterviewScene';
 import { CountUp } from './fx/CountUp';
 import { Glow } from './fx/Glow';
@@ -112,6 +113,7 @@ const Eksperimenti: React.FC = () => {
         <div lang="sq">
           <h2>{book.title}</h2>
           <p className="book-text">{book.text}</p>
+          <p><a href={pathOf('book')} className="link">Për librin dhe një fragment</a></p>
           <div className="book-rating">
             <CountUp value={rating.value} className="book-score" />
             <div>

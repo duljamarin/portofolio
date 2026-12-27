@@ -21,7 +21,7 @@ export function navItems(lang: Lang): NavItem[] {
   const section = (id: string) => `${home}#${id}`;
   return [
     { label: labels.projects, href: section('projects'), section: 'projects' },
-    { label: labels.books, href: section('books'), section: 'books' },
+    { label: labels.books, href: section('books'), section: 'books', pages: ['book'] },
     { label: labels.freelance, href: pathOf('freelance'), section: 'offer', pages: ['freelance'] },
     {
       label: labels.mentoring,

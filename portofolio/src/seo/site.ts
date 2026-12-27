@@ -29,8 +29,9 @@ export const PERSON = {
 export const TITLE_SUFFIX = ` | ${PERSON.name}`;
 export const LIMITS = { titleMax: 60, descMin: 120, descMax: 160, minBodyTextChars: 1500 };
 
-/** Social preview image (also the Person image in JSON-LD). */
-export const OG_IMAGE = { path: '/og-image.jpg', width: 1200, height: 630, alt: `Portrait of ${PERSON.name}` };
+type OgImage = { path: string; width: number; height: number; alt: string };
+/** Default social preview image (also the Person image in JSON-LD). */
+export const OG_IMAGE: OgImage = { path: '/og-image.jpg', width: 1200, height: 630, alt: `Portrait of ${PERSON.name}` };
 
 /** Where the freelance service is offered (JSON-LD areaServed). */
 export const SERVICE_AREAS = { continents: ['Europe'], countries: ['United States'] };
@@ -61,6 +62,8 @@ type RouteConfig = {
   updated: string;
   /** First publication date; set only on guides, which are marked up as articles. */
   published?: string;
+  /** Social preview image of this page; the portrait when missing. */
+  ogImage?: OgImage;
   /** Path of the same page in the other language (hreflang pair). */
   alternate?: string;
 };
@@ -77,7 +80,7 @@ export const ROUTES = [
     intent: 'client looking for an experienced Java / Spring Boot / React engineer',
     titleHook: 'Spring Boot & React',
     description: `Java and full-stack developer in ${PERSON.city}, ${PERSON.countryName}. Spring Boot backends for fintech and banking, React frontends, remote B2B contracts and 1:1 Java mentoring.`,
-    updated: '2026-12-24',
+    updated: '2026-12-27',
   },
   {
     id: 'freelance',
@@ -117,6 +120,21 @@ export const ROUTES = [
     alternate: '/mentoring/',
     updated: '2026-12-27',
   },
+  {
+    id: 'book',
+    path: '/sq/libri-eksperimenti/',
+    lang: 'sq',
+    label: 'Libri Eksperimenti',
+    primary: 'Libër psikologjik në shqip',
+    secondary: ['autor libri psikologjik', 'libra psikologjikë shqip', 'ebook psikologjik shqip', 'histori e vërtetë libër shqip'],
+    intent: 'Albanian reader looking for a psychological book or its author',
+    titleHook: 'Eksperimenti',
+    description:
+      'Eksperimenti nga Marin Dulja: libër psikologjik në shqip, një histori e vërtetë mbi mendjen njerëzore dhe perceptimin. Ebook në PDF dhe EPUB, 91 faqe.',
+    ogImage: { path: '/og-eksperimenti.jpg', width: 1200, height: 630, alt: 'Kopertina e librit Eksperimenti nga Marin Dulja' },
+    updated: '2026-12-27',
+  },
+
   /* Guides: articles that answer a question people type into Google. */
   {
     id: 'interviewQuestions',
@@ -259,6 +277,9 @@ export function title(route: Route): string {
 }
 
 export const description = (route: Route) => route.description;
+
+/** Social preview image of a route. */
+export const ogImageOf = (route: Route): OgImage => ('ogImage' in route && route.ogImage) || OG_IMAGE;
 
 /** Publication dates of a guide; undefined for every other page. */
 export function publishedOf(route: Route): { published: string; updated: string } | undefined {
