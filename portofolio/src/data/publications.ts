@@ -7,9 +7,9 @@ export const guide = {
   intro:
     'I sat in 50+ interviews as the candidate, and English is not my first language. So I wrote the answers I would give today: short, simple, and with the trade-off.',
   full: {
-    title: 'Explain It Out Loud: 100 Java Interview Questions',
-    text: 'Core Java, Spring Boot, JPA, SQL and system design, plus 12 bugs to find and explain. PDF and EPUB.',
-    cover: { src: '/explain-it-out-loud.webp', width: 1456, height: 818, alt: 'Cover of Explain It Out Loud, 100 Java backend interview questions' },
+    title: 'Explain It Out Loud: 200 Java Interview Questions',
+    text: 'Java, Spring Boot, JPA, SQL, design patterns and system design, plus 12 bugs to find and explain. PDF and EPUB.',
+    cover: { src: '/explain-it-out-loud-200.webp', width: 1280, height: 720, alt: 'Cover of Explain It Out Loud, 200 Java backend interview questions' },
     price: '€19',
     /** Launch offer. The page goes back to the full price by itself after `lastDay`. */
     launch: { price: '€13', lastDay: '2027-01-22', note: 'for the first 10 readers, until 22 January.' },
@@ -17,12 +17,12 @@ export const guide = {
     href: `${gumroadUrl}l/wbogi`,
   },
   sample: {
-    title: '5 Java Interview Questions, Explained Out Loud',
-    text: 'The first five answers from the guide. Each one has the trade-off, the follow-up questions and a common mistake.',
-    cover: { src: '/explain-it-out-loud-sample.webp', width: 957, height: 536, alt: 'Cover of the free sample with the first five questions' },
+    title: '20 Java Interview Questions, Explained Out Loud',
+    text: '20 of the 200 questions from the guide. Every answer has the trade-off and a common mistake.',
+    cover: { src: '/explain-it-out-loud-sample-20.webp', width: 1280, height: 720, alt: 'Cover of the free sample with 20 questions' },
     price: 'Free',
     note: 'PDF and EPUB.',
-    cta: 'Read 5 answers',
+    cta: 'Read 20 answers',
     href: `${gumroadUrl}l/bafdyh`,
   },
 };
