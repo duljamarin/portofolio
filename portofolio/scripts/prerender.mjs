@@ -41,9 +41,12 @@ function imagePreloads(body) {
   return [...body.matchAll(/<img\b[^>]*>/g)]
     .map((match) => match[0])
     .filter((tag) => /fetchpriority="high"/i.test(tag))
-    .map((tag) => tag.match(/\ssrc="([^"]+)"/)?.[1])
-    .filter(Boolean)
-    .map((src) => `<link rel="preload" as="image" href="${src}" fetchpriority="high" />`);
+    .map((tag) => {
+      const attribute = (name) => tag.match(new RegExp(`\\s${name}="([^"]+)"`, 'i'))?.[1];
+      // Without the same srcset and sizes the browser would download two versions.
+      const responsive = attribute('srcset') ? ` imagesrcset="${attribute('srcset')}" imagesizes="${attribute('sizes') ?? '100vw'}"` : '';
+      return `<link rel="preload" as="image" href="${attribute('src')}"${responsive} fetchpriority="high" />`;
+    });
 }
 
 function fill({ lang, head, body }) {

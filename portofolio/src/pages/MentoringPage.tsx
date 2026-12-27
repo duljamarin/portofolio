@@ -91,7 +91,7 @@ const MentoringPage: React.FC = () => {
               ]}
             />
           </div>
-          <img src="/portrait.webp" alt={PERSON.name} width={766} height={766} loading="lazy" decoding="async" className="mentor-photo" />
+          <img src="/portrait.webp" srcSet="/portrait-766.webp 766w, /portrait.webp 1448w" sizes="(max-width: 820px) 100vw, 40vw" alt={PERSON.name} width={1448} height={1448} loading="lazy" decoding="async" className="mentor-photo" />
         </div>
       </section>
 
