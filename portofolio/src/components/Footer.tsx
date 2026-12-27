@@ -1,8 +1,9 @@
 import React from 'react';
 import { profiles } from '../data/contact';
 import { gumroadUrl } from '../data/publications';
+import { ui } from '../data/ui';
 import { usePage } from '../pageContext';
-import { PERSON, countryNameIn } from '../seo/site';
+import { PERSON, countryNameIn, guidesIn } from '../seo/site';
 
 const LINKS = [
   { label: 'LinkedIn', href: profiles.linkedin },
@@ -10,6 +11,8 @@ const LINKS = [
   { label: 'Instagram', href: profiles.instagram },
   { label: 'Gumroad', href: gumroadUrl },
 ];
+/** Guides in the page language first, then the others, so every page links to every guide. */
+const FOOTER_GUIDES = { en: [...guidesIn('en'), ...guidesIn('sq')], sq: [...guidesIn('sq'), ...guidesIn('en')] };
 /** Build year, so the server render and the browser always print the same year. */
 const YEAR = __BUILD_DATE__.slice(0, 4);
 
@@ -17,6 +20,12 @@ const Footer: React.FC = () => {
   const { lang } = usePage();
   return (
     <footer className="wrap footer">
+      <nav className="footer-guides" aria-label={ui[lang].guide.all}>
+        <strong>{ui[lang].guide.all}</strong>
+        {FOOTER_GUIDES[lang].map((route) => (
+          <a key={route.id} href={route.path} className="link" lang={route.lang} hrefLang={route.lang}>{route.label}</a>
+        ))}
+      </nav>
       <p>{PERSON.name}, {PERSON.city}, {countryNameIn(lang)}. {YEAR}</p>
       {LINKS.map(({ label, href }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="link">{label}</a>

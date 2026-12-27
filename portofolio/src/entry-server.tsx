@@ -10,12 +10,22 @@ import FreelancePage from './pages/FreelancePage';
 import HomePage from './pages/HomePage';
 import MentoringPage from './pages/MentoringPage';
 import NotFoundPage from './pages/NotFoundPage';
+import BecomeProgrammerPage from './pages/guides/BecomeProgrammerPage';
+import DeveloperRatesPage from './pages/guides/DeveloperRatesPage';
+import InterviewQuestionsPage from './pages/guides/InterviewQuestionsPage';
+import ProgrammerSalaryPage from './pages/guides/ProgrammerSalaryPage';
+import TransactionalPage from './pages/guides/TransactionalPage';
 
 const PAGES: Record<PageId, ComponentType> = {
   home: HomePage,
   freelance: FreelancePage,
   mentoring: MentoringPage,
   mentoringSq: MentoringPage,
+  interviewQuestions: InterviewQuestionsPage,
+  becomeProgrammer: BecomeProgrammerPage,
+  programmerSalary: ProgrammerSalaryPage,
+  developerRates: DeveloperRatesPage,
+  transactional: TransactionalPage,
   notFound: NotFoundPage,
 };
 

@@ -98,6 +98,7 @@ export const freelance = {
   ] satisfies FaqItem[],
 
   links: {
+    rates: 'What software developers in Albania charge in 2026',
     mentoring: 'Looking for Java mentoring instead? Mock interviews and 1:1 training',
     home: 'My projects, experience and certifications',
   },

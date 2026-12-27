@@ -143,6 +143,22 @@ for (const route of ROUTES) {
   check(!types.includes('AggregateRating') && !types.includes('Review') && !html.includes('"aggregateRating"'), 'no Review or AggregateRating markup');
   if (route.id !== 'home') check(types.includes('BreadcrumbList'), 'JSON-LD includes BreadcrumbList');
 
+  if (route.published) {
+    const article = parsed.find((json) => json['@type'] === 'BlogPosting');
+    check(article?.datePublished === route.published && article?.dateModified === route.updated, 'guide has BlogPosting JSON-LD with its dates');
+  }
+
+  const targets = [...new Set(doc.querySelectorAll('a[href^="/"]').map((link) => link.getAttribute('href')))];
+  const broken = targets.filter((href) => {
+    const [pathname, hash] = href.split('#');
+    const target = path.join(dist, pathname, pathname.endsWith('/') ? 'index.html' : '');
+    return !fs.existsSync(target) || (hash && !fs.readFileSync(target, 'utf8').includes(`id="${hash}"`));
+  });
+  check(broken.length === 0, `all ${targets.length} internal links resolve${broken.length ? ` (broken: ${broken.join(', ')})` : ''}`);
+  const ids = new Set(doc.querySelectorAll('[id]').map((element) => element.getAttribute('id')));
+  const deadHashes = doc.querySelectorAll('a[href^="#"]').map((link) => link.getAttribute('href').slice(1)).filter((id) => !ids.has(id));
+  check(deadHashes.length === 0, `all in-page links resolve${deadHashes.length ? ` (broken: ${deadHashes.join(', ')})` : ''}`);
+
   const visibleFaq = doc.querySelectorAll('[data-faq-item]').map((item) => ({
     q: textOf(item.querySelector('[data-faq-question]')),
     a: textOf(item.querySelector('[data-faq-answer]')),

@@ -110,6 +110,7 @@ const FreelancePage: React.FC = () => (
       <FaqList items={freelance.faq} />
       <CrossLinks
         links={[
+          { href: pathOf('developerRates'), label: freelance.links.rates },
           { href: pathOf('mentoring'), label: freelance.links.mentoring },
           { href: pathOf('home'), label: freelance.links.home },
         ]}

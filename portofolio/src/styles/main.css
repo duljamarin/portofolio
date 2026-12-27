@@ -823,6 +823,33 @@ button.deck-float { cursor: zoom-in; }
 
 .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 64px; margin-top: 52px; }
 
+.page-title-guide { font-size: clamp(42px, 5.6vw, 82px); line-height: 1; }
+.guide-contents > p { font-size: 20px; font-weight: 700; color: var(--gold); }
+.guide-contents ol { margin-top: 12px; }
+.guide-contents li { border-top: 1px solid var(--line); }
+.guide-contents a { display: block; padding-block: 12px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.guide-contents a:hover { color: var(--gold); }
+.guide-body > section { max-width: 44em; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.guide-body > section + section { margin-top: 72px; }
+.guide-body h2, .guide-next h2 { font-size: clamp(32px, 3.6vw, 50px); }
+.guide-related h2 { font-size: 32px; }
+.guide-related .link-row { margin-top: 20px; }
+.guide-body p, .guide-body ul, .guide-body ol, .guide-body pre, .guide-table { margin-top: 20px; }
+.guide-body h3 { margin-top: 44px; }
+.guide-body h3 + p { margin-top: 12px; }
+.guide-body ul { list-style: disc; padding-left: 1.3em; }
+.guide-body ol { list-style: decimal; padding-left: 1.5em; }
+.guide-body li + li { margin-top: 10px; }
+.guide-body li::marker { color: var(--gold); font-weight: 700; }
+.guide-body a { color: var(--gold-light); text-underline-offset: 4px; }
+.guide-body code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; color: var(--gold-light); }
+.guide-body pre { padding: 22px 24px; overflow-x: auto; line-height: 1.55; background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); }
+.guide-body pre code { font-size: 15.5px; overflow-wrap: normal; color: var(--paper); }
+.guide-table { overflow-x: auto; }
+.guide-table table { width: 100%; border-collapse: collapse; }
+.guide-table th, .guide-table td { padding: 14px 20px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.guide-table th { color: var(--gold); }
+
 .not-found { padding-block: 40px 90px; }
 .not-found-code { margin-left: -0.04em; font-size: clamp(170px, 34vw, 480px); font-weight: 800; line-height: 0.86; letter-spacing: -0.07em; color: var(--gold); }
 .not-found .page-title { margin-top: 28px; }
@@ -875,6 +902,7 @@ button.deck-float { cursor: zoom-in; }
 
 .footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-block: 32px; }
 .footer p { margin-right: auto; }
+.footer-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; flex-basis: 100%; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 
 /* ============================================
    GALLERY

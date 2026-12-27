@@ -2,13 +2,14 @@
 
 import { MANIFEST, ROUTES, SITE_URL, canonical, hreflangLinks, type Route } from './site';
 
-/** Exactly one <url> per route, no fragments; hreflang alternates for routes with a language pair. */
-export function sitemapXml(buildDate: string): string {
+/** Exactly one <url> per route, no fragments; hreflang alternates for routes with a language pair.
+ * lastmod is the page's own content date: Google ignores it when every deploy bumps every page. */
+export function sitemapXml(): string {
   const urls = (ROUTES as readonly Route[]).map((route) => {
     const alternates = hreflangLinks(route).map(
       (link) => `\n    <xhtml:link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`
     );
-    return `  <url>\n    <loc>${canonical(route)}</loc>\n    <lastmod>${buildDate}</lastmod>${alternates.join('')}\n  </url>`;
+    return `  <url>\n    <loc>${canonical(route)}</loc>\n    <lastmod>${route.updated}</lastmod>${alternates.join('')}\n  </url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

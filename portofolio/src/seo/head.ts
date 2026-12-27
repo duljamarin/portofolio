@@ -12,6 +12,7 @@ import {
   canonical,
   description,
   hreflangLinks,
+  publishedOf,
   title,
   type Route,
 } from './site';
@@ -38,6 +39,7 @@ export function renderHead(route: Route | null): string {
   const url = canonical(route);
   const image = `${SITE_URL}${OG_IMAGE.path}`;
   const other = alternateOf(route);
+  const dates = publishedOf(route);
 
   const tags = [
     `<title>${escapeText(pageTitle)}</title>`,
@@ -46,7 +48,10 @@ export function renderHead(route: Route | null): string {
     `<link rel="canonical" href="${url}" />`,
     ...hreflangLinks(route).map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`),
 
-    meta('property', 'og:type', 'website'),
+    meta('property', 'og:type', dates ? 'article' : 'website'),
+    ...(dates
+      ? [meta('property', 'article:published_time', dates.published), meta('property', 'article:modified_time', dates.updated)]
+      : []),
     meta('property', 'og:site_name', PERSON.name),
     meta('property', 'og:locale', OG_LOCALE[route.lang]),
     ...(other ? [meta('property', 'og:locale:alternate', OG_LOCALE[other.lang])] : []),

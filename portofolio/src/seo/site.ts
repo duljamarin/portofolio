@@ -57,6 +57,10 @@ type RouteConfig = {
   /** Middle part of the title; dropped first when the title is too long. */
   titleHook: string;
   description: string;
+  /** Last real content change (YYYY-MM-DD): sitemap lastmod. Update it when the page copy changes. */
+  updated: string;
+  /** First publication date; set only on guides, which are marked up as articles. */
+  published?: string;
   /** Path of the same page in the other language (hreflang pair). */
   alternate?: string;
 };
@@ -73,6 +77,7 @@ export const ROUTES = [
     intent: 'client looking for an experienced Java / Spring Boot / React engineer',
     titleHook: 'Spring Boot & React',
     description: `Java and full-stack developer in ${PERSON.city}, ${PERSON.countryName}. Spring Boot backends for fintech and banking, React frontends, remote B2B contracts and 1:1 Java mentoring.`,
+    updated: '2026-12-24',
   },
   {
     id: 'freelance',
@@ -84,6 +89,7 @@ export const ROUTES = [
     intent: 'EU/US company hiring a remote B2B contractor from Albania',
     titleHook: 'Remote B2B',
     description: `Hire a freelance Java developer from ${PERSON.countryName} as a remote B2B contractor. Spring Boot, Kafka and React for fintech and banking teams in Europe and the US.`,
+    updated: '2026-12-27',
   },
   {
     id: 'mentoring',
@@ -96,6 +102,7 @@ export const ROUTES = [
     titleHook: 'Interview Prep & Lessons',
     description: `Java mentor in ${PERSON.countryName}: realistic mock interviews for ${formatMoney(mock.main)} and 1:1 Spring Boot training at ${formatMoney(training.main)} per hour. First training session free, 100% online.`,
     alternate: '/sq/mentorim-java/',
+    updated: '2026-12-27',
   },
   {
     id: 'mentoringSq',
@@ -108,6 +115,78 @@ export const ROUTES = [
     titleHook: 'Intervista dhe kurs',
     description: `Mentor Java në Shqipëri për studentë dhe zhvillues junior: intervistë provë me ${formatMoney(mock.local)} dhe trajnim 1:1 në Java e Spring Boot, me seancën e parë falas.`,
     alternate: '/mentoring/',
+    updated: '2026-12-27',
+  },
+  /* Guides: articles that answer a question people type into Google. */
+  {
+    id: 'interviewQuestions',
+    path: '/sq/pyetje-interviste-java/',
+    lang: 'sq',
+    label: 'Pyetje interviste Java',
+    primary: 'Pyetje interviste Java',
+    secondary: ['intervistë pune programues', 'pyetje Spring Boot'],
+    intent: 'Albanian speaker preparing for a Java technical interview',
+    titleHook: 'me përgjigje',
+    description:
+      'Pyetje interviste Java me përgjigje në shqip: OOP, koleksione, përjashtime, threads, Spring Boot, JPA dhe SQL, me shembuj kodi dhe pyetjet që vijnë pas.',
+    updated: '2026-12-27',
+    published: '2026-12-27',
+  },
+  {
+    id: 'becomeProgrammer',
+    path: '/sq/si-te-behesh-programues/',
+    lang: 'sq',
+    label: 'Si të bëhesh programues',
+    primary: 'Si të bëhesh programues',
+    secondary: ['mëso programim', 'mëso Java', 'kurs programimi'],
+    intent: 'Albanian speaker starting from zero',
+    titleHook: 'nga zero',
+    description:
+      'Si të bëhesh programues nga zero: cilën gjuhë të zgjedhësh, plani hap pas hapi, projektet për portofol, universitet apo kurs, dhe si të gjesh punën e parë.',
+    updated: '2026-12-27',
+    published: '2026-12-27',
+  },
+  {
+    id: 'programmerSalary',
+    path: '/sq/paga-e-programuesit-ne-shqiperi/',
+    lang: 'sq',
+    label: 'Paga e programuesit',
+    primary: 'Paga e programuesit në Shqipëri',
+    secondary: ['rroga e programuesit', 'paga IT Shqipëri'],
+    intent: 'Albanian speaker comparing developer pay',
+    titleHook: '2026',
+    description:
+      'Paga e programuesit në Shqipëri në 2026: të dhënat e INSTAT për sektorin, tarifat për orë me kontratë nga distanca, dhe çfarë e rrit pagën nga junior në senior.',
+    updated: '2026-12-27',
+    published: '2026-12-27',
+  },
+  {
+    id: 'developerRates',
+    path: '/software-developer-rates-albania/',
+    lang: 'en',
+    label: 'Developer Rates in Albania',
+    primary: 'Software Developer Rates in Albania',
+    secondary: ['cost to hire developers in Albania', 'software developer salary Albania', 'nearshore Albania'],
+    intent: 'company estimating the cost of hiring a developer in Albania',
+    titleHook: '2026',
+    description:
+      'Software developer rates in Albania in 2026: hourly contract rates by seniority, official salary data, what moves the price, and how to compare quotes fairly.',
+    updated: '2026-12-27',
+    published: '2026-12-27',
+  },
+  {
+    id: 'transactional',
+    path: '/spring-transactional-not-working/',
+    lang: 'en',
+    label: 'Spring @Transactional Not Working',
+    primary: 'Spring @Transactional Not Working',
+    secondary: ['Transactional self invocation', 'Transactional not rolling back', 'Transactional private method'],
+    intent: 'developer debugging a transaction that does not start or roll back',
+    titleHook: '7 Causes',
+    description:
+      'Spring @Transactional not working? Seven causes with code and fixes: self-invocation, checked exceptions, swallowed errors, private methods, threads and more.',
+    updated: '2026-12-27',
+    published: '2026-12-27',
   },
 ] as const satisfies readonly RouteConfig[];
 
@@ -132,6 +211,14 @@ export function title(route: Route): string {
 }
 
 export const description = (route: Route) => route.description;
+
+/** Publication dates of a guide; undefined for every other page. */
+export function publishedOf(route: Route): { published: string; updated: string } | undefined {
+  return 'published' in route && route.published ? { published: route.published, updated: route.updated } : undefined;
+}
+
+/** Every guide in a language, in ROUTES order. */
+export const guidesIn = (lang: Lang) => (ROUTES as readonly Route[]).filter((route) => route.lang === lang && publishedOf(route));
 
 /** The other-language version of a route, if it has one. */
 export function alternateOf(route: Route): Route | undefined {

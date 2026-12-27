@@ -10,7 +10,7 @@ import { CrossLinks, FaqList, PageHero, PageSection } from '../components/page/P
 import { mentoringCopy } from '../data/mentoring';
 import { menteeTestimonial } from '../data/testimonials';
 import { usePage } from '../pageContext';
-import { PERSON, pathOf } from '../seo/site';
+import { PERSON, guidesIn, pathOf } from '../seo/site';
 
 const SCENE_LABEL = {
   en: 'Two chairs facing each other across an interview table',
@@ -97,6 +97,7 @@ const MentoringPage: React.FC = () => {
 
       <PageSection title={page.faqHeading} gold={1}>
         <FaqList items={page.faq} />
+        <CrossLinks links={guidesIn(lang).filter((route) => route.id !== 'developerRates').map((route) => ({ href: route.path, label: route.primary }))} />
       </PageSection>
 
       <Footer />

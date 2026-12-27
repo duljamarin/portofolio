@@ -11,6 +11,11 @@ export const PAGE_MODULES: Record<PageId, string> = {
   freelance: 'src/pages/FreelancePage.tsx',
   mentoring: 'src/pages/MentoringPage.tsx',
   mentoringSq: 'src/pages/MentoringPage.tsx',
+  interviewQuestions: 'src/pages/guides/InterviewQuestionsPage.tsx',
+  becomeProgrammer: 'src/pages/guides/BecomeProgrammerPage.tsx',
+  programmerSalary: 'src/pages/guides/ProgrammerSalaryPage.tsx',
+  developerRates: 'src/pages/guides/DeveloperRatesPage.tsx',
+  transactional: 'src/pages/guides/TransactionalPage.tsx',
   notFound: 'src/pages/NotFoundPage.tsx',
 };
 
@@ -19,5 +24,10 @@ export const loadPage: Record<PageId, () => Promise<{ default: ComponentType }>>
   freelance: () => import('./FreelancePage'),
   mentoring: () => import('./MentoringPage'),
   mentoringSq: () => import('./MentoringPage'),
+  interviewQuestions: () => import('./guides/InterviewQuestionsPage'),
+  becomeProgrammer: () => import('./guides/BecomeProgrammerPage'),
+  programmerSalary: () => import('./guides/ProgrammerSalaryPage'),
+  developerRates: () => import('./guides/DeveloperRatesPage'),
+  transactional: () => import('./guides/TransactionalPage'),
   notFound: () => import('./NotFoundPage'),
 };

@@ -10,6 +10,7 @@ export const ui: Record<
     breadcrumb: string;
     emailCopied: string;
     copyEmail: string;
+    guide: { contents: string; by: string; updated: string; related: string; all: string };
   }
 > = {
   en: {
@@ -18,6 +19,7 @@ export const ui: Record<
     breadcrumb: 'Breadcrumb',
     emailCopied: 'Email copied',
     copyEmail: 'Copy email address',
+    guide: { contents: 'In this guide', by: 'By', updated: 'updated', related: 'Related pages', all: 'Guides' },
   },
   sq: {
     nav: { projects: 'Projektet', books: 'Librat', freelance: 'Freelance', mentoring: 'Mentorim', about: 'Rreth meje', contact: 'Kontakt', cv: 'CV (PDF)' },
@@ -25,5 +27,6 @@ export const ui: Record<
     breadcrumb: 'Vendndodhja në faqe',
     emailCopied: 'Email-i u kopjua',
     copyEmail: 'Kopjo adresën e email-it',
+    guide: { contents: 'Në këtë udhëzues', by: 'Nga', updated: 'përditësuar më', related: 'Faqe të lidhura', all: 'Udhëzues' },
   },
 };

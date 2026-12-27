@@ -7,7 +7,7 @@ import { build } from 'vite';
 const root = path.resolve(import.meta.dirname, '..');
 process.chdir(root);
 
-// One date for the whole build: footer year, experience label and sitemap lastmod.
+// One date for the whole build: footer year and experience label.
 process.env.BUILD_DATE ??= new Date().toISOString().slice(0, 10);
 
 await build();

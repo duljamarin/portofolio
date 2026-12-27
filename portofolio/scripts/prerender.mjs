@@ -71,7 +71,7 @@ const notFoundBody = await server.renderPage('notFound', server.NOT_FOUND.lang);
 const notFoundHead = [server.renderHead(null), ...modulePreloads(server.PAGE_MODULES.notFound)].join('\n    ');
 await writePage('404.html', fill({ lang: server.NOT_FOUND.lang, head: notFoundHead, body: notFoundBody }));
 
-await writePage('sitemap.xml', server.sitemapXml(server.BUILD_DATE));
+await writePage('sitemap.xml', server.sitemapXml());
 await writePage('robots.txt', server.robotsTxt());
 await writePage('site.webmanifest', server.webManifest());
 

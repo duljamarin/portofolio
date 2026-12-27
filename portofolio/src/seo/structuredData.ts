@@ -20,7 +20,9 @@ import {
   SITE_URL,
   canonical,
   description,
+  publishedOf,
   routeById,
+  title,
   type Route,
 } from './site';
 
@@ -146,10 +148,29 @@ function mentoringService(route: Route): JsonLd {
   };
 }
 
+function article(route: Route, dates: { published: string; updated: string }): JsonLd {
+  return {
+    '@context': CONTEXT,
+    '@type': 'BlogPosting',
+    '@id': `${canonical(route)}#article`,
+    headline: title(route),
+    description: description(route),
+    image: `${SITE_URL}${OG_IMAGE.path}`,
+    datePublished: dates.published,
+    dateModified: dates.updated,
+    inLanguage: route.lang,
+    mainEntityOfPage: canonical(route),
+    author: { '@type': 'Person', '@id': PERSON_ID, name: PERSON.name, url: `${SITE_URL}/` },
+    publisher: { '@id': PERSON_ID },
+  };
+}
+
 /** Every JSON-LD block for a route, in output order. */
 export function structuredData(route: Route): JsonLd[] {
   const blocks: JsonLd[] = [person(), website()];
   if (route.id !== 'home') blocks.push(breadcrumbs(route));
+  const dates = publishedOf(route);
+  if (dates) blocks.push(article(route, dates));
   if (route.id === 'freelance') blocks.push(freelanceService(route), faqPage(freelance.faq));
   if (route.id === 'mentoring' || route.id === 'mentoringSq') {
     blocks.push(mentoringService(route), faqPage(mentoringCopy[route.lang].page.faq));
